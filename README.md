@@ -50,7 +50,7 @@ Back-end:
 
 ## Licença
  
-Este projeto está sob a licença GPL v3.
+Este projeto está sob a licença GPL v3 [LICENSE](LICENSE).
 
 Imagens, logotipos e demais materiais visuais (como os brasões da CTD e da UFC, além das artes da equipe) não são cobertos por esta licença e pertencem aos seus respectivos autores.
 
@@ -59,7 +59,7 @@ Imagens, logotipos e demais materiais visuais (como os brasões da CTD e da UFC,
 ### Pré-requisitos
  
 - Um navegador atual (Chrome, Edge, Firefox...)
-- Uma das opções para servir os arquivos localmente: a extensão **Live Server** do VS Code, [Python 3](https://www.python.org/) ou [Node.js](https://nodejs.org/)
+- Uma das opções para servir os arquivos localmente: a extensão **Live Server** do VS Code ou [Python 3](https://www.python.org/)
 - Uma conta Google, para criar a planilha usada no login (passo 2)
   
 ### Passo a passo
@@ -69,7 +69,7 @@ Imagens, logotipos e demais materiais visuais (como os brasões da CTD e da UFC,
 Abra o terminal e clone o repositório do projeto:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/Projeto-integrado-cognosis.git
+git clone https://github.com/gustavomqrz/Projeto-integrado-cognosis
 ```
 ou
 
@@ -128,5 +128,5 @@ Pronto: a aplicação estará rodando e a planilha registrará os acessos.
 
 ## Link para o Relatório Final
 
-Link para o relatório final será adicionado posteriormente
+https://docs.google.com/document/d/1e3qBtxmdxjI8yMTQEbWckYufQoZUKaCx/edit?pli=1
 
