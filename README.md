@@ -24,9 +24,10 @@ Os conteúdos teóricos são apresentados por meio de reinos temáticos: o usuá
 
 ## Imagens e Vídeos Ilustrativos
  
-![Tela de Login](img/Login.png)
+<p align="center">
+  <img src="img/Login.png" alt="Descrição da imagem" width="500">
+</p>
 
- 
 ## Equipe
  
 | Nome | Função |
