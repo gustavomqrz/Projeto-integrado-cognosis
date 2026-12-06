@@ -23,10 +23,27 @@ O objetivo do nosso projeto é a modernização do site (Cognosis) estático da 
 Os conteúdos teóricos são apresentados por meio de reinos temáticos: o usuário escolhe um reino em um carrossel e explora o mapa dele, clicando em pontos de interesse para ver textos e vídeos. O acesso dos alunos matriculados é validado e registrado em uma planilha controlada pelo professor.
 
 ## Imagens e Vídeos Ilustrativos
- 
+
+ Tela de Login
 <p align="center">
-  <img src="img/Login.png" alt="Descrição da imagem" width="500">
+  <img src="img/Login.png" alt="Tela de Login" width="700">
 </p>
+
+Livro interativo
+<p align="center">
+  <img src="img/Livro.png" alt="Livro interativo" width="700">
+</p>
+
+Mapa da jornada
+<p align="center">
+  <img src="img/Mapa.png" alt="Mapa da jornada" width="700">
+</p>
+
+Missão Linha do tempo
+<p align="center">
+  <img src="img/L_Tempo.png" alt="Linha do tempo" width="700">
+</p>
+
 
 ## Equipe
  
