@@ -24,6 +24,8 @@ Os conteúdos teóricos são apresentados por meio de reinos temáticos: o usuá
 
 ## Imagens e Vídeos Ilustrativos
 
+Abaixo encontram-se algumas das telas presentes na aplicação:
+
  Tela de Login
 <p align="center">
   <img src="img/Login.png" alt="Tela de Login" width="700">
