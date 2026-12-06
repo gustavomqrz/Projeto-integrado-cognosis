@@ -13,7 +13,7 @@
 5. [Licença](#licença)
 6. [Como Rodar](#como-rodar)
 7. [Requisitos Funcionais](#requisitos-funcionais)
-8. [Link para o Relatório](#link-para-o-relatório)
+8. [Link para o Relatório](#link-para-o-relatório-final)
 ---
  
 ## Sobre
@@ -105,26 +105,30 @@ Pronto: a aplicação estará rodando e a planilha registrará os acessos.
 
 ## Requisitos Funcionais
 
-| ID | Requisito | Prioridade | Estado |
-|---|---|---|---|
-| RF01 | O sistema deve ter tela de login em que o aluno entra com a matrícula ou escolhe "Entrar como visitante". | Alta | Implementado |
-| RF02 | O sistema deve validar automaticamente a matrícula digitada com a lista de alunos da planilha do professor. | Alta | Implementado |
-| RF03 | O sistema deve registrar automaticamente na planilha cada acesso (nome, matrícula, tipo, data e horário), tanto de alunos quanto de visitantes. | Alta | Implementado |
-| RF04 | O sistema deve permitir que visitantes acessem o conteúdo sem cadastro. | Alta | Implementado |
-| RF05 | O sistema deve exibir uma mensagem de erro quando a matrícula não é encontrada na planilha | Alta | Implementado |
-| RF06 | O sistema deve ter uma página "Sobre", que apresenta o projeto. | Baixa | Implementado |
-| RF07 | O sistema deve exibir um vídeo de abertura como transição entre o login e o livro interativo. | Baixa | Implementado |
-| RF08 | O sistema deve possuir um livro interativo com conteúdos da matéria | Alta | Implementado |
-| RF09 | O sistema deve exibir o Mapa da Jornada com quatro destinos clicáveis: Walden II, Pragnanz, Orsha e Missão Linha do Tempo. | Alta | Implementado |
-| RF10 | O sistema deve permitir voltar ao Mapa da Jornada a partir de qualquer reino ou missão. | Alta | Implementado |
-| RF11 | O sistema deve ter a Missão Linha do Tempo, com texto-base, vídeos de apoio, orientação de pesquisa e checklist de etapas. | Alta | Implementado |
-| RF12 | O Reino Walden II deve apresentar o conteúdo em capítulos sequenciais, com navegação Voltar e Continuar. | Alta | Implementado |
-| RF13 | Os reinos devem apresentar conteúdo teórico em texto e imagens. | Alta | Em andamento |
-| RF14 | Os reinos devem incorporar vídeos do YouTube em carrossel ou em abas temáticas. | Média | Em andamento |
-| RF15 | Os reinos devem exibir exemplos de postagens do perfil do Cognosis no Instagram, com link para o perfil. | Baixa | Implementado |
-| RF16 | Imagens em órbita na tela de login com links externos (ex: Instagram do Cognosis e da equipe) | Baixa | Implementado |
-| RF17 | O Reino Pragnanz deve seguir a estrutura do Walden II, com capítulos e conteúdos em HTML interativo. | Alta | Em andamento |
-| RF18 | O Reino Orsha deve ter uma lista de conversas com personagens, uma por tema. | Alta | A fazer |
+## Requisitos Funcionais
+
+| Código | Requisito Funcional | Descrição | Prioridade | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF01** | Autenticação por matrícula | Valida a matrícula informada na tela de login por meio de planilha automatizada do Google Sheets (via Google Apps Script), liberando o acesso para matrículas cadastradas pelo docente. | Alta | Implementado |
+| **RF02** | Acesso como visitante | Permite que usuários sem matrícula cadastrada acessem a plataforma na modalidade de visitante. | Alta | Implementado |
+| **RF03** | Registro automatizado de acessos | Registra automaticamente na planilha do Google Sheets os acessos ao site, diferenciando entradas por matrícula e como visitante. | Alta | Implementado |
+| **RF04** | Encerramento de sessão (Sair) | Disponibiliza botão "Sair" nas telas principais (livro interativo e mapa da jornada) para retornar à tela de login. | Média | Implementado |
+| **RF05** | Vídeo introdutório com opção de pular | Exibe vídeo de introdução antes do livro interativo com controle explícito para pular a reprodução. | Média | Implementado |
+| **RF06** | Navegação em livro interativo | Apresenta livro digital com efeito de virar páginas, botões de navegação, indicador de leitura e atalho para pular direto ao mapa da jornada. | Alta | Implementado |
+| **RF07** | Transição interativa para o mapa | Conduz ao mapa da jornada ao final do livro por meio de portal interativo com animação de transição. | Média | Implementado |
+| **RF08** | Mapa central da jornada | Exibe mapa interativo com acesso aos quatro destinos: Missão Linha do Tempo, Reino de Walden II, Reino de Prägnanz e Reino de Orsha. | Alta | Implementado |
+| **RF09** | Rastreamento de destinos visitados | Registra no navegador (`localStorage`) os destinos acessados e exibe no mapa selos de "Visitado" / "Não visitado" e contador geral. | Alta | Implementado |
+| **RF10** | Missão Linha do Tempo | Disponibiliza atividade interativa baseada em linha do tempo histórica para explorar marcos e tarefas da disciplina. | Alta | Implementado |
+| **RF11** | Capítulos do Reino de Walden II | Estrutura o conteúdo de Behaviorismo em capítulos sequenciais, com comparação entre condicionamento clássico e operante e esquemas de reforçamento. | Alta | Implementado |
+| **RF12** | Seleção de conceitos operantes | Permite alternar entre Punição Negativa, Punição Positiva, Reforço Positivo e Reforço Negativo, exibindo o vídeo e o quadrinho correspondentes. | Média | Implementado |
+| **RF13** | Carrossel de quadrinhos educativos | Fornece controles (anterior, próximo e indicadores de quadro) e contador visual para leitura sequencial das histórias em quadrinhos. | Média | Implementado |
+| **RF14** | Incorporação de recursos audiovisuais | Integra vídeos explicativos externos às telas de conteúdo para apoiar o estudo dos conceitos. | Baixa | Implementado |
+| **RF15** | Navegação entre salas em Prägnanz | Permite navegar entre as salas temáticas da Gestalt (Entrada, Percepção, Resolução de problemas e Exemplos e missão) via barra superior e portas. | Alta | Implementado |
+| **RF16** | Laboratórios interativos da Gestalt | Disponibiliza experimentos manipuláveis, incluindo partes ao todo, alternância figura-fundo e ajuste de intervalo no simulador do fenômeno phi. | Alta | Implementado |
+| **RF17** | Trilha interativa das Leis da Gestalt | Permite explorar as seis Leis da Gestalt por seletor dedicado, demonstrações visuais interativas, quadrinhos e transcrição textual. | Média | Implementado |
+| **RF18** | Lâmpadas de *insight* e missão final | Contabiliza e exibe as 4 lâmpadas de *insight* conquistadas no Reino de Prägnanz, desbloqueando a conclusão da missão final. | Alta | Implementado |
+| **RF19** | Exploração narrativa no Reino de Orsha | Apresenta os conteúdos da abordagem sociocultural por meio de interfaces de diálogos, vozes e etapas progressivas de mediação. | Alta | Implementado |
+| **RF20** | Persistência local do progresso | Armazena localmente no navegador (`localStorage`) o estado de exploração e progresso da sessão durante a navegação entre páginas. | Alta | Implementado |
 
 ## Link para o Relatório Final
 
