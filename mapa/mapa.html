@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados básicos e configuração de responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa da Jornada - Cognosis</title>
+
+    <!-- Folha de estilos do mapa da jornada -->
+    <link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+
+    <!-- Container principal do mapa da jornada sobre o fundo azul -->
+    <main class="mapa-container" aria-label="Mapa da Jornada do Cognosis">
+
+        <!-- Barra superior com botões de navegação, indicador de progresso e orientação de uso -->
+        <header class="barra-topo-mapa">
+            <div class="barra-topo-acoes">
+                <a href="../livro/livro.html" class="btn-voltar">◀ Voltar ao livro</a>
+                <div class="indicador-visitas" id="indicador-visitas" role="status" aria-live="polite">
+                    <span class="indicador-visitas-icone" aria-hidden="true">✓</span>
+                    <span id="contador-reinos-visitados">0 de 4 visitados</span>
+                </div>
+                <a href="../login/login.html" id="btn-sair" class="btn-sair">Sair</a>
+            </div>
+            <p class="dica-mapa">Explore os reinos ou a linha do tempo e avance nas missões de cada etapa</p>
+        </header>
+
+        <!-- Ilha superior esquerda: Reino de Walden II -->
+        <a href="../reinoDeWalden2/capa/capa.html" class="ponto-interativo ilha-walden" data-destino="walden2">
+            <img src="imagensMapa/Walden2.png" alt="Ilha e placa de Walden">
+            <span class="tema-reino" data-tema-reino>Behaviorismo</span>
+            <small class="selo-visitado" data-selo-visita hidden>Ainda não visitado</small>
+        </a>
+
+        <!-- Ilha superior direita: Reino de Prägnanz -->
+        <a href="../reinoPragnanz/entrada/entrada.html" class="ponto-interativo ilha-pragnanz" data-destino="pragnanz">
+            <img src="imagensMapa/Pragnanz.png" alt="Ilha e placa de Prägnanz">
+            <span class="tema-reino" data-tema-reino>Gestalt</span>
+            <small class="selo-visitado" data-selo-visita hidden>Ainda não visitado</small>
+        </a>
+
+        <!-- Ilha central/inferior: Missão Linha do Tempo -->
+        <a href="../linhaDoTempo/linhaDoTempo.html" class="ponto-interativo ilha-linha-tempo" data-destino="linha-do-tempo">
+            <img src="imagensMapa/Linha-do-tempo.png" alt="Ilha e placa da Linha do Tempo">
+            <small class="selo-visitado" data-selo-visita hidden>Ainda não visitado</small>
+        </a>
+
+        <!-- Ilha inferior direita: Reino de Orsha -->
+        <a href="../reinoOrsha/capa/capa.html" class="ponto-interativo ilha-orsha" data-destino="orsha">
+            <img src="imagensMapa/Orsha.png" alt="Ilha e placa de Orsha">
+            <span class="tema-reino" data-tema-reino>Teoria Sociocultural</span>
+            <small class="selo-visitado" data-selo-visita hidden>Ainda não visitado</small>
+        </a>
+
+        <!-- Faixa decorativa "Reinos da Cognição" -->
+        <img src="imagensMapa/reinos.png" alt="Faixa Reinos da Cognição" class="faixa-reinos">
+
+    </main>
+
+    <!-- Script responsável por inicializar e monitorar os pontos interativos do mapa -->
+    <script src="mapa.js"></script>
+</body>
+</html>

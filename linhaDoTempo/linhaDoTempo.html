@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos, responsividade e descrição da página -->
+  <meta charset="utf-8">
+  <title>Missão Linha do Tempo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Missão Linha do Tempo: cognição ao longo do tempo e da História Humana, preparação para a Jornada do Livro Cognosis (Cognição e Tecnologias Digitais, SMD, UFC).">
+
+  <!-- Tipografia Cinzel e Cormorant Garamond -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+
+  <!-- Folha de estilos da Missão Linha do Tempo -->
+  <link rel="stylesheet" href="linhaDoTempo.css">
+</head>
+<body>
+  <!-- Biblioteca oculta de ícones SVG reutilizáveis (losango de progresso e botão play) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-losango" viewBox="0 0 40 40">
+      <path class="fac fac-1" d="M20 2 L38 20 L20 20 Z"/>
+      <path class="fac fac-2" d="M38 20 L20 38 L20 20 Z"/>
+      <path class="fac fac-3" d="M20 38 L2 20 L20 2 L20 20 Z"/>
+      <path d="M20 2 L38 20 L20 38 L2 20 Z M20 2 V38 M2 20 H38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 22 24">
+      <polygon points="4,1 21,12 4,23" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Atalho de acessibilidade para pular direto ao conteúdo principal -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho fixo com marca, trilha de navegação, retorno ao mapa e contador de tarefas -->
+  <header class="topo">
+    <div class="topo-in">
+      <p class="marca">Cognosis</p>
+      <nav class="trilha" aria-label="Você está em">
+        <ol>
+          <li><a href="../mapa/mapa.html">Jornada</a></li>
+          <li aria-current="page">Missão Linha do Tempo</li>
+        </ol>
+      </nav>
+      <a class="topo-link" href="../mapa/mapa.html"><span aria-hidden="true">←</span> Voltar à Jornada</a>
+      <a class="contador" href="#missao" data-feitas="0" aria-label="Tarefas da missão: 0 de 3 concluídas. Ir para as tarefas.">
+        <svg class="losango" width="30" height="30" aria-hidden="true"><use href="#i-losango"/></svg>
+        <span><span class="txt">Tarefas · </span><strong data-tarefas-total>0</strong> de 3</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Notificação temporária exibida ao concluir cada tarefa -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="losango" width="40" height="40" aria-hidden="true"><use href="#i-losango"/></svg>
+    <div>
+      <p class="kicker">Tarefa concluída</p>
+      <p id="toast-texto"></p>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal da página -->
+  <main id="conteudo">
+    <!-- Seção introdutória da missão -->
+    <section class="abertura" aria-labelledby="t-missao">
+      <div class="abertura-in">
+        <h1 id="t-missao">
+          <span class="h1-a">Missão Linha do Tempo</span>
+          <span class="h1-b">Cognição ao longo do tempo e da <span class="nobr">História Humana</span></span>
+        </h1>
+        <p class="intro">Essa é a sua preparação para a jornada pelos Reinos da cognição: estude as práticas cognitivas e as tecnologias desenvolvidas ao longo de cinco períodos da história da humanidade, desde a pré-história até os dias atuais, através dos vídeos a seguir.</p>
+      </div>
+    </section>
+
+    <!-- Carrossel horizontal com os cinco períodos históricos -->
+    <section class="linha" aria-labelledby="t-linha">
+      <h2 class="sr" id="t-linha">Linha do tempo em cinco períodos</h2>
+
+      <div class="palco" id="palco" tabindex="0" aria-roledescription="carrossel" aria-label="Períodos da história. Use as setas do teclado para avançar e voltar.">
+        <!-- Período 1: Pré-história -->
+        <article class="slide" id="pre-historia" data-periodo="pre" aria-roledescription="slide" aria-label="1 de 5: Pré-história">
+          <img class="slide-fundo" src="imagensLinhaDoTempo/periodo-pre-historia.jpg" alt="" loading="eager">
+          <div class="slide-in">
+            <a class="video" href="https://www.youtube.com/watch?v=drx_qlKVw6o" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Pré História, do canal 5 Minutos de História">
+              <span class="capa"><img src="imagensLinhaDoTempo/yt-drx_qlKVw6o.jpg" alt=""><span class="play"><svg width="22" height="24" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+              <span class="leg">Pré História</span>
+              <span class="src">5 Minutos de História · YouTube ↗</span>
+            </a>
+            <div class="slide-txt">
+              <p class="slide-num">Período 1 de 5</p>
+              <h3>Pré-história</h3>
+              <p class="datas">4.000 a.C. a 3.500 a.C.</p>
+              <p class="obra">Ao fundo: pintura rupestre.</p>
+            </div>
+            <img class="ariel" src="imagensLinhaDoTempo/ariel-pre-historia.png" alt="Ariel na Pré-história: roupa de pele, flor no cabelo e pés descalços, caminha carregando uma lança com uma trouxa pendurada.">
+          </div>
+        </article>
+
+        <!-- Período 2: Idade Antiga -->
+        <article class="slide" id="idade-antiga" data-periodo="antiga" aria-roledescription="slide" aria-label="2 de 5: Idade Antiga">
+          <img class="slide-fundo" src="imagensLinhaDoTempo/periodo-idade-antiga.jpg" alt="" loading="lazy">
+          <div class="slide-in">
+            <a class="video" href="https://www.youtube.com/watch?v=qtCgTTxU4pI" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Idade Antiga, do canal 5 Minutos de História">
+              <span class="capa"><img src="imagensLinhaDoTempo/yt-qtCgTTxU4pI.jpg" alt="" loading="lazy"><span class="play"><svg width="22" height="24" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+              <span class="leg">Idade Antiga</span>
+              <span class="src">5 Minutos de História · YouTube ↗</span>
+            </a>
+            <div class="slide-txt">
+              <p class="slide-num">Período 2 de 5</p>
+              <h3>Idade Antiga</h3>
+              <p class="datas">3.500 a.C. a 476 d.C.</p>
+              <p class="obra">Ao fundo: A Escola de Atenas, de Rafael.</p>
+            </div>
+            <img class="ariel" src="imagensLinhaDoTempo/ariel-idade-antiga.png" alt="Ariel na Idade Antiga: túnica branca e coroa de louros, segura um pergaminho enrolado e acena." loading="lazy">
+          </div>
+        </article>
+
+        <!-- Período 3: Idade Média -->
+        <article class="slide" id="idade-media" data-periodo="media" aria-roledescription="slide" aria-label="3 de 5: Idade Média">
+          <img class="slide-fundo" src="imagensLinhaDoTempo/periodo-idade-media.jpg" alt="" loading="lazy">
+          <div class="slide-in">
+            <a class="video" href="https://www.youtube.com/watch?v=QjoHiK_luxw" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Idade Média e Feudalismo, Resumo Desenhado, do canal Historiar-te">
+              <span class="capa"><img src="imagensLinhaDoTempo/yt-QjoHiK_luxw.jpg" alt="" loading="lazy"><span class="play"><svg width="22" height="24" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+              <span class="leg">Idade Média e Feudalismo · Resumo Desenhado</span>
+              <span class="src">Historiar-te · YouTube ↗</span>
+            </a>
+            <div class="slide-txt">
+              <p class="slide-num">Período 3 de 5</p>
+              <h3>Idade Média</h3>
+              <p class="datas">476 d.C. a 1453 d.C.</p>
+              <p class="obra">Ao fundo: pintura medieval de uma corte à beira do rio.</p>
+            </div>
+            <img class="ariel" src="imagensLinhaDoTempo/ariel-idade-media.png" alt="Ariel na Idade Média: hábito de monge cor de vinho, lê um livro amarelo com uma pena na mão." loading="lazy">
+          </div>
+        </article>
+
+        <!-- Período 4: Idade Moderna -->
+        <article class="slide" id="idade-moderna" data-periodo="moderna" aria-roledescription="slide" aria-label="4 de 5: Idade Moderna">
+          <img class="slide-fundo" src="imagensLinhaDoTempo/periodo-idade-moderna.jpg" alt="" loading="lazy">
+          <div class="slide-in">
+            <a class="video" href="https://www.youtube.com/watch?v=MRE-8r7xI5Y" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Idade Moderna, resumo em 10 minutos, do canal Ôxe Humanas">
+              <span class="capa"><img src="imagensLinhaDoTempo/yt-MRE-8r7xI5Y.jpg" alt="" loading="lazy"><span class="play"><svg width="22" height="24" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+              <span class="leg">Idade Moderna · Resumo em 10 minutos</span>
+              <span class="src">Ôxe Humanas · YouTube ↗</span>
+            </a>
+            <div class="slide-txt">
+              <p class="slide-num">Período 4 de 5</p>
+              <h3>Idade Moderna</h3>
+              <p class="datas">1453 d.C. a 1789 d.C.</p>
+              <p class="obra">Ao fundo: o Homem Vitruviano e os cadernos de Leonardo da Vinci.</p>
+            </div>
+            <img class="ariel" src="imagensLinhaDoTempo/ariel-idade-moderna.png" alt="Ariel na Idade Moderna: casaca azul de navegador, chapéu com pluma e botas, olha por uma luneta." loading="lazy">
+          </div>
+        </article>
+
+        <!-- Período 5: Idade Contemporânea -->
+        <article class="slide slide-contemporanea" id="idade-contemporanea" data-periodo="contemporanea" aria-roledescription="slide" aria-label="5 de 5: Idade Contemporânea">
+          <img class="slide-fundo" src="imagensLinhaDoTempo/periodo-idade-contemporanea.jpg" alt="" loading="lazy">
+          <div class="slide-in">
+            <a class="video" href="https://www.youtube.com/watch?v=D25cxMBC2qk" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Idade Contemporânea, resumo em 10 minutos, do canal Ôxe Humanas">
+              <span class="capa"><img src="imagensLinhaDoTempo/yt-D25cxMBC2qk.jpg" alt="" loading="lazy"><span class="play"><svg width="22" height="24" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+              <span class="leg">Idade Contemporânea · Resumo em 10 minutos</span>
+              <span class="src">Ôxe Humanas · YouTube ↗</span>
+            </a>
+            <div class="slide-txt">
+              <p class="slide-num">Período 5 de 5</p>
+              <h3>Idade Contemporânea</h3>
+              <p class="datas">1789 d.C. até os dias atuais</p>
+              <p class="obra">Ao fundo: linha de montagem de motores, século XX.</p>
+            </div>
+            <img class="ariel ariel-busto" src="imagensLinhaDoTempo/ariel-idade-contemporanea.png" alt="Ariel na Idade Contemporânea: chapéu-coco e terno escuro, sorri e acena." loading="lazy">
+          </div>
+        </article>
+      </div>
+
+      <!-- Setas laterais e marcos clicáveis da linha do tempo -->
+      <div class="controles">
+        <button class="seta" type="button" id="anterior" aria-label="Período anterior" aria-controls="palco"><span aria-hidden="true">←</span></button>
+        <ol class="marcos" aria-label="Ir para um período">
+          <li><button type="button" data-ir="0" data-periodo="pre" aria-current="true"><i></i><span class="m-nome">Pré-história</span><span class="m-data">4.000 a.C.</span></button></li>
+          <li><button type="button" data-ir="1" data-periodo="antiga"><i></i><span class="m-nome">Idade Antiga</span><span class="m-data">3.500 a.C.</span></button></li>
+          <li><button type="button" data-ir="2" data-periodo="media"><i></i><span class="m-nome">Idade Média</span><span class="m-data">476 d.C.</span></button></li>
+          <li><button type="button" data-ir="3" data-periodo="moderna"><i></i><span class="m-nome">Idade Moderna</span><span class="m-data">1453 d.C.</span></button></li>
+          <li><button type="button" data-ir="4" data-periodo="contemporanea"><i></i><span class="m-nome">Idade Contemporânea</span><span class="m-data">1789 d.C.</span></button></li>
+        </ol>
+        <button class="seta" type="button" id="proximo" aria-label="Próximo período" aria-controls="palco"><span aria-hidden="true">→</span></button>
+      </div>
+
+      <!-- Região viva para leitores de tela anunciarem o slide atual -->
+      <p class="sr" id="anuncio" aria-live="polite"></p>
+    </section>
+
+    <!-- Lista de tarefas práticas da Missão Linha do Tempo -->
+    <section class="missao" id="missao" aria-labelledby="t-tarefas">
+      <div class="missao-in">
+        <h2 class="h2" id="t-tarefas">Na missão, vocês devem:</h2>
+
+        <ol class="tarefas">
+          <!-- Tarefa 1: Leitura recomendada -->
+          <li class="tarefa" data-tarefa="ler">
+            <span class="t-num" aria-hidden="true">1</span>
+            <div class="t-corpo">
+              <h3 id="t-ler">Ler o seguinte texto:</h3>
+              <p class="ref">REGIS, Fátima; MESSIAS, José. <em>Comunicação, Tecnologia e cognição: rearticulando homem, mundo e pensamento</em>. In: Regis, Fátima; Ortiz, Anderson; Affonso, Luiz Carlos e Timponi, Raquel. Tecnologias de Comunicação e Cognição. Porto Alegre: Sulina, 2012, pp. 23-51.</p>
+              <a class="btn" href="https://drive.google.com/file/d/1CaiQ3xz6a8sQ6hjFtvb6AStpfQFQHhLP/view?usp=sharing" target="_blank" rel="noopener noreferrer">Acessar o texto ↗<span class="sr"> (Google Drive, abre em nova aba)</span></a>
+            </div>
+            <label class="feito"><input type="checkbox" data-feito="ler" aria-describedby="t-ler"><span class="caixa" aria-hidden="true"></span>Concluído</label>
+          </li>
+
+          <!-- Tarefa 2: Vídeos complementares -->
+          <li class="tarefa" data-tarefa="assistir">
+            <span class="t-num" aria-hidden="true">2</span>
+            <div class="t-corpo">
+              <h3 id="t-assistir">Assistir aos seguintes vídeos:</h3>
+              <div class="videos">
+                <a class="video video-p" href="https://www.youtube.com/watch?v=cKaWJ72x1rI" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: What the Internet is Doing to Our Brains, do canal Epipheo">
+                  <span class="capa"><img src="imagensLinhaDoTempo/yt-cKaWJ72x1rI.jpg" alt="" loading="lazy"><span class="play"><svg width="18" height="20" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+                  <span class="leg">What the Internet is Doing to Our Brains</span>
+                  <span class="src">Epipheo · YouTube ↗</span>
+                </a>
+                <a class="video video-p" href="https://www.youtube.com/watch?v=HffWFd_6bJ0" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: 5 Crazy Ways Social Media Is Changing Your Brain Right Now, do canal AsapSCIENCE">
+                  <span class="capa"><img src="imagensLinhaDoTempo/yt-HffWFd_6bJ0.jpg" alt="" loading="lazy"><span class="play"><svg width="18" height="20" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+                  <span class="leg">5 Crazy Ways Social Media Is Changing Your Brain Right Now</span>
+                  <span class="src">AsapSCIENCE · YouTube ↗</span>
+                </a>
+                <a class="video video-p" href="https://www.youtube.com/watch?v=dGiQaabX3_o" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: What Happened Before History? Human Origins, do canal Kurzgesagt">
+                  <span class="capa"><img src="imagensLinhaDoTempo/yt-dGiQaabX3_o.jpg" alt="" loading="lazy"><span class="play"><svg width="18" height="20" aria-hidden="true"><use href="#i-play"/></svg></span></span>
+                  <span class="leg">What Happened Before History? Human Origins</span>
+                  <span class="src">Kurzgesagt · YouTube ↗</span>
+                </a>
+              </div>
+              <p class="nota">Os três vídeos estão em inglês. No YouTube, ative as legendas e escolha a tradução automática para o português.</p>
+            </div>
+            <label class="feito"><input type="checkbox" data-feito="assistir" aria-describedby="t-assistir"><span class="caixa" aria-hidden="true"></span>Concluído</label>
+          </li>
+
+          <!-- Tarefa 3: Pesquisa e roteiro de reflexão por período -->
+          <li class="tarefa" data-tarefa="pesquisar">
+            <span class="t-num" aria-hidden="true">3</span>
+            <div class="t-corpo">
+              <h3 id="t-pesquisar">Pesquisar a linha do tempo</h3>
+              <p>Como forma de preparação para a nossa missão, pesquise sobre as práticas cognitivas e as tecnologias desenvolvidas ao longo da história da humanidade, desde a Pré-História até os dias atuais. A pesquisa deve abranger uma linha do tempo compreendendo os seguintes períodos:</p>
+              <ol class="periodos">
+                <li data-periodo="pre"><a href="#pre-historia" data-ir="0"><strong>Pré-História</strong><span>4.000 a.C. a 3.500 a.C.</span></a></li>
+                <li data-periodo="antiga"><a href="#idade-antiga" data-ir="1"><strong>Idade Antiga</strong><span>3.500 a.C. a 476 d.C.</span></a></li>
+                <li data-periodo="media"><a href="#idade-media" data-ir="2"><strong>Idade Média</strong><span>476 d.C. a 1453 d.C.</span></a></li>
+                <li data-periodo="moderna"><a href="#idade-moderna" data-ir="3"><strong>Idade Moderna</strong><span>1453 d.C. a 1789 d.C.</span></a></li>
+                <li data-periodo="contemporanea"><a href="#idade-contemporanea" data-ir="4"><strong>Idade Contemporânea</strong><span>1789 d.C. até os dias atuais</span></a></li>
+              </ol>
+              <h4>Para cada período, reflita sobre três questões:</h4>
+              <ol class="perguntas">
+                <li>Como os seres humanos explicavam o conhecimento e o mundo?</li>
+                <li>Quais as atividades e as práticas culturais que os humanos realizavam?</li>
+                <li>Quais as principais tecnologias desenvolvidas neste período?</li>
+              </ol>
+              <h4>Depois da pesquisa</h4>
+              <p>Discuta como relacionar as 3 perguntas acima para cada período específico da história humana para compreender as tecnologias e as práticas culturais de cada época.</p>
+            </div>
+            <label class="feito"><input type="checkbox" data-feito="pesquisar" aria-describedby="t-pesquisar"><span class="caixa" aria-hidden="true"></span>Concluído</label>
+          </li>
+        </ol>
+
+        <!-- Encerramento da missão e botão de retorno ao mapa -->
+        <div class="fim">
+          <p class="fim-msg" id="fim-msg" aria-live="polite"></p>
+          <a class="btn btn-xl" href="../mapa/mapa.html">Voltar ao mapa da Jornada</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé institucional com logotipos e créditos das ilustrações -->
+  <footer class="rodape">
+    <div class="rodape-in">
+      <img src="imagensLinhaDoTempo/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto Universidade Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="1100" height="197">
+      <p>Ilustrações: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p>
+      <a href="../mapa/mapa.html">◀ Voltar à Jornada</a>
+    </div>
+  </footer>
+
+  <!-- Script principal da linha do tempo e persistência das tarefas concluídas -->
+  <script src="linhaDoTempo.js"></script>
+</body>
+</html>
