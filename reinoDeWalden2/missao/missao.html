@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados básicos e configuração de responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Na Prática + Missão - Reino de Walden II</title>
+
+    <!-- Importa as fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;700&family=Poiret+One&display=swap" rel="stylesheet">
+
+    <!-- Folha de estilos do capítulo Na Prática + Missão -->
+    <link rel="stylesheet" href="missao.css">
+</head>
+<body>
+    <!-- Cabeçalho superior com marca, título do reino e retorno à jornada -->
+    <header class="walden-header">
+        <div class="header-logo-site">COGNOSIS</div>
+        <div class="header-titulo-reino">Reino de Walden II</div>
+        <a href="../../mapa/mapa.html" class="header-voltar">← Voltar à jornada</a>
+    </header>
+
+    <!-- Conteúdo principal do Capítulo III -->
+    <main class="conteudo-pagina">
+        <!-- Seção Na Prática com abas por categoria (Cotidiano, Filmes e séries, Jogos digitais) -->
+        <section class="seccao-pratica" aria-labelledby="titulo-pratica">
+            <div class="capitulo-tag">Capítulo III · Na Prática</div>
+            <h1 id="titulo-pratica">Situações cotidianas</h1>
+            <p class="descricao-pratica">Os conceitos do behaviorismo podem ser encontrados em diversas situações cotidianas:</p>
+
+            <div class="abas-categorias" role="tablist" aria-label="Categorias de exemplos práticos">
+                <button type="button" class="aba-cat ativo" data-categoria="cotidiano" role="tab" aria-selected="true" aria-controls="cat-cotidiano">
+                    Cotidiano <span>2 vídeos</span>
+                </button>
+                <button type="button" class="aba-cat" data-categoria="filmes" role="tab" aria-selected="false" aria-controls="cat-filmes">
+                    Filmes e séries <span>2 vídeos</span>
+                </button>
+                <button type="button" class="aba-cat" data-categoria="jogos" role="tab" aria-selected="false" aria-controls="cat-jogos">
+                    Jogos digitais <span>1 vídeo · artigo</span>
+                </button>
+            </div>
+
+            <!-- Painel 1: Cotidiano -->
+            <div id="cat-cotidiano" class="painel-categoria ativo" role="tabpanel">
+                <div class="grid-multimidia">
+                    <article class="card-midia">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/6t_ACDM9aqI?si=HCgEWRZSjUS1omxK" title="Vídeo Conformidade Social - O Experimento no YouTube" allowfullscreen></iframe>
+                        <div class="midia-info"><span>Vídeo · YouTube</span><span aria-hidden="true">▶</span></div>
+                        <div class="midia-titulo">Conformidade Social - O Experimento</div>
+                    </article>
+                    <article class="card-midia">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/S0xCv_S2JJM?si=NQfIX0Z8ieUSnhfG" title="Vídeo Conformidade Social ASCH - Experimentos Elevator no YouTube" allowfullscreen></iframe>
+                        <div class="midia-info"><span>Vídeo · YouTube</span><span aria-hidden="true">▶</span></div>
+                        <div class="midia-titulo">Conformidade Social ASCH - Experimentos Elevator</div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Painel 2: Filmes e séries -->
+            <div id="cat-filmes" class="painel-categoria" role="tabpanel">
+                <div class="grid-multimidia">
+                    <article class="card-midia">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/C1i0Os8WEG4?si=OLYUIGo_MuGy7kaX" title="Vídeo Behaviorismo - reforço e punição no YouTube" allowfullscreen></iframe>
+                        <div class="midia-info"><span>Vídeo · YouTube</span><span aria-hidden="true">▶</span></div>
+                        <div class="midia-titulo">Behaviorismo - reforço e punição</div>
+                    </article>
+                    <article class="card-midia">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/Ml6ovTBSjXo?si=4-XAZGq-eQ0gQ_27" title="Vídeo Gumball e o Behaviorismo no YouTube" allowfullscreen></iframe>
+                        <div class="midia-info"><span>Vídeo · YouTube</span><span aria-hidden="true">▶</span></div>
+                        <div class="midia-titulo">GUMBALL E O BEHAVIORISMO #minitouro</div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Painel 3: Jogos digitais -->
+            <div id="cat-jogos" class="painel-categoria" role="tabpanel">
+                <div class="grid-multimidia">
+                    <article class="card-midia">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/m7vQ9KG8R10?si=nIncGrZ10NdAGBF1" title="Vídeo Angry Birds Characters - Tutorial & Gameplay no YouTube" allowfullscreen></iframe>
+                        <div class="midia-info"><span>Vídeo · YouTube</span><span aria-hidden="true">▶</span></div>
+                        <div class="midia-titulo">Angry Bird Characters - Tutorial & Gameplay</div>
+                    </article>
+                    <article class="card-midia card-artigo">
+                        <div>
+                            <span class="artigo-tag">Artigo · 2011</span>
+                            <h3 class="artigo-titulo">Arremessando Pássaros em Porcos. Uma Análise de Jogos no Ambiente Mobile</h3>
+                            <p class="artigo-autor">André Fagundes Pase e Roberto Tietzmann</p>
+                        </div>
+                        <a class="btn-artdeco" href="https://repositorio.pucrs.br/dspace/bitstream/10923/11178/2/Arremessando_Passaros_em_Porcos_uma_Analise_de_Jogos_no_Ambiente_Mobile_a_partir_de_Angry_Birds.pdf" target="_blank" rel="noopener noreferrer">Ler o texto ↗</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de leituras complementares para aprofundamento -->
+        <section class="seccao-leituras" aria-labelledby="titulo-leituras">
+            <div class="leituras-ilustracao">
+                <img src="../imagensWalden2/ariel-lendo.jpg" alt="Ariel lendo um livro">
+                <div class="leituras-legenda">Leituras · Aprofundamento</div>
+            </div>
+            <div class="leituras-texto">
+                <h2 id="titulo-leituras">Para reforçar sua compreensão sobre o Behaviorismo, faça a leitura dos seguintes textos:</h2>
+
+                <article class="item-leitura">
+                    <p><strong>BOCK, Ana Mercês Bahia; FURTADO, Odair; TEIXEIRA, Maria de Lourdes Trassi.</strong> O Behaviorismo. Em: <em>Psicologias: uma introdução ao estudo de psicologia</em>. São Paulo: Saraiva.</p>
+                    <a class="btn-artdeco" href="https://drive.google.com/file/d/1jkckh9O66bnoaRg6f83e9kHVJHzJaArr/view" target="_blank" rel="noopener noreferrer">Ler o texto ↗</a>
+                </article>
+
+                <article class="item-leitura">
+                    <p><strong>DAVIDOFF, Linda L.</strong> <em>Introdução à Psicologia</em>. Makron Books, São Paulo, 2001. pp. 109-125.</p>
+                    <a class="btn-artdeco" href="https://drive.google.com/file/d/1MjH-mLy7QYa5FOzBvpMyjyZNDSg0vEnU/view" target="_blank" rel="noopener noreferrer">Ler o texto ↗</a>
+                </article>
+
+                <article class="item-leitura">
+                    <p><strong>AGUIAR, A. B. M.</strong> A mídia à luz da teoria psicológica comportamental...</p>
+                    <a class="btn-artdeco" href="https://drive.google.com/file/d/1MqwZ1now5lEJWfCnDYNlZ527EIf8gThd/view" target="_blank" rel="noopener noreferrer">Ler o texto ↗</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção de conclusão do reino, orientação da missão e galeria de exemplos -->
+        <section class="seccao-missao" aria-labelledby="titulo-missao-final">
+            <div class="missao-parabens-grid">
+                <div class="missao-imagem-col">
+                    <img src="../imagensWalden2/ariel-voando-pombos.png" alt="Ariel voando acompanhada de pombos">
+                    <div class="missao-imagem-legenda">Reino Concluído</div>
+                </div>
+                <div class="missao-conteudo-col">
+                    <span class="capitulo-tag">Missão</span>
+                    <h2 id="titulo-missao-final">PARABÉNS!</h2>
+                    <p>Agora reúnam tudo o que vocês aprenderam sobre o Behaviorismo e sigam sua jornada com a missão de <strong>recriar o Livro Cognosis em formato Multimídia</strong>. Leiam o documento de orientação para a produção da postagem sobre o Reino de Walden II.</p>
+
+                    <div class="topicos-losango">
+                        <div class="topico-item">
+                            <div class="icone-losango"><span>1</span></div>
+                            <span>Ler o documento de orientação</span>
+                        </div>
+                        <div class="topico-item">
+                            <div class="icone-losango"><span>2</span></div>
+                            <span>Ver os exemplos de postagens abaixo</span>
+                        </div>
+                        <div class="topico-item">
+                            <div class="icone-losango"><span>3</span></div>
+                            <span>Produzir a postagem sobre o Reino de Walden II</span>
+                        </div>
+                    </div>
+
+                    <div class="botoes-navegacao-missao">
+                        <a class="btn-nav-final" href="https://drive.google.com/file/d/1ytbd_def79SqR3PgVesfAnyOhkT3-htH/view" target="_blank" rel="noopener noreferrer">Orientação ↗</a>
+                        <a class="btn-nav-final" href="../condicionamento/condicionamento.html">◀ Voltar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeria de postagens de referência no Instagram -->
+            <div class="exemplos-postagens">
+                <h2>Exemplos de Postagens</h2>
+                <div class="grid-posts">
+                    <article class="card-post">
+                        <a href="https://www.instagram.com/p/DDKVMY_OesQ/?img_index=1" target="_blank" rel="noopener noreferrer">
+                            <img src="../imagensWalden2/post-1.png" alt="Exemplo 1 de postagem sobre o Reino de Walden II no Instagram">
+                            <div class="midia-info midia-info-centro">Instagram ↗</div>
+                        </a>
+                    </article>
+                    <article class="card-post">
+                        <a href="https://www.instagram.com/p/DDIrlkVuEqk/?img_index=1" target="_blank" rel="noopener noreferrer">
+                            <img src="../imagensWalden2/post-2.png" alt="Exemplo 2 de postagem sobre o Reino de Walden II no Instagram">
+                            <div class="midia-info midia-info-centro">Instagram ↗</div>
+                        </a>
+                    </article>
+                    <article class="card-post">
+                        <a href="https://www.instagram.com/p/DDKlUH8xruu/" target="_blank" rel="noopener noreferrer">
+                            <img src="../imagensWalden2/post-3.png" alt="Exemplo 3 de postagem sobre o Reino de Walden II no Instagram">
+                            <div class="midia-info midia-info-centro">Instagram ↗</div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+
+            <div class="botao-perfil-container">
+                <a href="https://www.instagram.com/cognosis_ufc/" target="_blank" rel="noopener noreferrer" class="btn-perfil-cognosis">
+                    Encontre outros exemplos em nosso perfil Cognosis ↗
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé institucional e créditos das ilustrações -->
+    <footer class="rodape-final">
+        <div class="rodape-logos"><img class="foot-logos" src="../imagensWalden2/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto UFC Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="250"></div>
+        <div class="rodape-creditos"><p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p></div>
+    </footer>
+
+    <!-- Script de alternância das abas de exemplos práticos -->
+    <script src="missao.js"></script>
+</body>
+</html>

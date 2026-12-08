@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplos e missão · Reino de Prägnanz</title>
+  <meta name="description" content="Exemplos de Gestalt em games, cartazes e ilusões, leituras recomendadas e missão final do Reino de Prägnanz.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Jost:wght@500;600&family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="missao.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho fixo com mapa das salas e medidor de lâmpadas -->
+  <header class="topo" id="topo">
+    <div class="topo-in">
+      <a class="topo-logo" href="../entrada/entrada.html" aria-label="Reino de Prägnanz, voltar à entrada">
+        <img src="../imagensPragnanz/logo-pragnanz.png" alt="">
+      </a>
+      <nav class="mapa-nav" aria-label="Mapa do reino">
+        <p class="mapa-tit" aria-hidden="true">Mapa<br>do reino</p>
+        <ol class="mapa">
+          <li><a class="sala" href="../entrada/entrada.html" data-sala="entrada"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Entrada</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../percepcao/percepcao.html" data-sala="percepcao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Percepção</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../resolucao_problemas/resolucao_problemas.html" data-sala="resolucao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Resolução de problemas</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../missao/missao.html" data-sala="missao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Exemplos e missão</span><span class="sr"></span></a></li>
+        </ol>
+      </nav>
+      <div class="lampadas" role="status" aria-live="polite">
+        <span class="bulbos" aria-hidden="true">
+          <svg class="bulbo" data-lamp="todo" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="vaso" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="phi" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="leis" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+        </span>
+        <span><strong data-lampadas-total>0</strong><span class="txt"> de 4 lâmpadas acesas</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificação flutuante ao acender uma lâmpada de insight -->
+  <div class="aviso-lampada" id="aviso-lampada" role="status" aria-live="polite" hidden>
+    <svg width="44" height="60" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+    <div>
+      <p class="kicker aviso-lampada-rotulo">Lâmpada acesa · Insight!</p>
+      <p id="aviso-lampada-texto" class="aviso-lampada-msg"></p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- Abertura da sala e índice rápido de seções -->
+    <section class="s s-roxo forte heroi" aria-labelledby="titulo-exemplos">
+      <div class="wrap heroi-in">
+        <figure class="heroi-fig">
+          <span class="circulo" aria-hidden="true"></span>
+          <img src="../imagensPragnanz/ariel-aponta-grande.png" alt="Ariel aponta para frente com o dedo indicador, apresentando os exemplos da parte.">
+        </figure>
+        <div class="heroi-txt">
+          <p class="fita">Exemplos e missão</p>
+          <h1 class="disp h1 heroi-titulo" id="titulo-exemplos">Exemplos, leituras e missão</h1>
+          <p class="lead heroi-subtitulo">Os conceitos da Gestalt podem ser usados em muitas mídias</p>
+          <nav aria-label="Nesta seção">
+            <ul class="indice">
+              <li><a href="#jogos"><span class="forma" aria-hidden="true"></span>Games · 5</a></li>
+              <li><a href="#cartazes"><span class="forma c" aria-hidden="true"></span>Cartazes · 8</a></li>
+              <li><a href="#ilusoes"><span class="forma t" aria-hidden="true"></span>Ilusões · 2 vídeos</a></li>
+              <li><a href="#leituras"><span class="forma c" aria-hidden="true"></span>Leituras · 2</a></li>
+              <li><a href="#missao"><span class="forma l" aria-hidden="true"></span>Missão</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemplos de jogos digitais relacionados à Gestalt -->
+    <section class="s s-tinta" id="jogos" aria-labelledby="titulo-jogos">
+      <div class="wrap sec">
+        <h2 class="disp h2" id="titulo-jogos"><span class="forma" aria-hidden="true"></span>Games</h2>
+        <div class="jogos">
+          <div class="destaque">
+            <img class="capa" src="../imagensPragnanz/jogo-empty.png" alt="Tela do jogo Empty: um cômodo em perspectiva com móveis e paredes em blocos de rosa, verde, azul e laranja.">
+            <div class="destaque-txt">
+              <p class="destaque-desc">Os conceitos de insight, pensamento produtivo e reprodutivo e as Leis da Gestalt são encontrados em muitos games. Um bom exemplo dessa aplicação dos conceitos da Gestalt nos Games é o jogo Empty:</p>
+              <p class="destaque-meta"><strong>Empty</strong> by Dustyroom · Disponível para Web, Android e iOS<br>https://dustyroom.itch.io/empty</p>
+              <div class="lojas">
+                <a class="btn" href="https://dustyroom.itch.io/empty" target="_blank" rel="noopener">Jogar agora<span class="sr"> Empty no itch.io, abre em nova aba</span> ↗</a>
+                <a class="loja-link" href="https://apps.apple.com/app/id1191062782" target="_blank" rel="noopener"><img src="../imagensPragnanz/badge-app-store.png" alt="Baixar Empty na App Store (abre em nova aba)"></a>
+                <a class="loja-link" href="https://play.google.com/store/apps/details?id=com.dustyroom.Empty" target="_blank" rel="noopener"><img src="../imagensPragnanz/badge-google-play.png" alt="Baixar Empty no Google Play (abre em nova aba)"></a>
+              </div>
+            </div>
+          </div>
+          <div class="jogos-coluna">
+            <div class="reflexao"><svg width="28" height="38" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg><p>Reflexão: Relacione o game Empty com os conceitos principais da teoria da Gestalt, incluindo os conceitos sobre Resolução de Problemas e Leis da Percepção.</p></div>
+            <div class="reflexao"><svg width="28" height="38" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg><p>Agora reflita como os conceitos de insight, pensamento produtivo e pensamento reprodutivo e as Leis da Percepção podem ser encontrados nos jogos WindowFrame, HopSlide, Path of the Rabbit e Gris.</p></div>
+            <div class="jogos-g">
+              <a class="jogo" href="https://managore.itch.io/windowframe" target="_blank" rel="noopener"><span class="cap cap-windowframe"><img src="../imagensPragnanz/jogo-windowframe.png" alt=""></span><span class="tx"><span class="nome">WindowFrame</span>by Managore · Disponível para Windows<br>https://managore.itch.io/windowframe</span><span class="ir">Abrir no itch.io · nova aba ↗</span></a>
+              <a class="jogo" href="https://managore.itch.io/hopslide" target="_blank" rel="noopener"><span class="cap"><img src="../imagensPragnanz/jogo-hopslide.png" alt=""></span><span class="tx"><span class="nome">HopSlide</span>by Daniel Linsenn · Disponível para Windows<br>https://managore.itch.io/hopslide</span><span class="ir">Abrir no itch.io · nova aba ↗</span></a>
+              <a class="jogo" href="https://managore.itch.io/path-of-the-rabbit" target="_blank" rel="noopener"><span class="cap"><img class="cap-path-logo" src="../imagensPragnanz/jogo-path-logo.png" alt=""><img class="cap-path-tela" src="../imagensPragnanz/jogo-path-tela.png" alt=""></span><span class="tx"><span class="nome">Path of The Rabbit</span>by Managore · Disponível para Windows<br>https://managore.itch.io/path-of-the-rabbit</span><span class="ir">Abrir no itch.io · nova aba ↗</span></a>
+              <a class="jogo" href="https://store.steampowered.com/app/683320/GRIS/" target="_blank" rel="noopener"><span class="cap cap-gris"><img class="cap-gris-img" src="../imagensPragnanz/jogo-gris.png" alt=""></span><span class="tx"><span class="nome">GRIS</span>by Nomada Studio · Disponível para Windows e Mac<br>https://store.steampowered.com/app/683320/GRIS/</span><span class="ir">Abrir na Steam · nova aba ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria interativa de cartazes com marcação de leis da Gestalt -->
+    <section class="s s-amarelo" id="cartazes" aria-labelledby="titulo-cartazes">
+      <div class="wrap sec">
+        <h2 class="disp h2" id="titulo-cartazes"><span class="forma c" aria-hidden="true"></span>Cartazes e peças publicitárias</h2>
+        <p class="cartazes-intro">Podem-se encontrar também aplicações das Leis da Gestalt em cartazes e peças publicitárias, como as mostradas a seguir:</p>
+        <div class="galeria" id="galeria" tabindex="0" role="group" aria-roledescription="galeria" aria-label="Galeria de cartazes. Use as setas do teclado para trocar de cartaz.">
+          <div class="parede"><img src="../imagensPragnanz/cartaz-1.jpg" alt=""></div>
+          <div class="galeria-lado">
+            <div class="galeria-nav">
+              <button class="btn btn-sm" type="button" id="cartaz-ant" aria-label="Cartaz anterior">◀</button>
+              <p aria-live="polite" class="fut cartaz-contador">Cartaz <span id="cartaz-n">1</span> de 8</p>
+              <button class="btn btn-sm" type="button" id="cartaz-prox" aria-label="Próximo cartaz">▶</button>
+            </div>
+            <div class="miniaturas"></div>
+            <div class="reflexao"><svg width="28" height="38" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg><p>Reflexão: Quais leis da Gestalt podem ser encontradas em cada uma das imagens?</p></div>
+            <fieldset class="chips-grupo">
+              <legend class="kicker chips-legenda">Marque as leis que você enxerga neste cartaz</legend>
+              <div class="chips"></div>
+            </fieldset>
+            <p class="cartaz-nota">Não há uma única resposta certa: compare suas escolhas com as da turma. <strong id="cartaz-resumo"></strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vídeos sobre ilusões visuais e sonoras -->
+    <section class="s s-roxo" id="ilusoes" aria-labelledby="titulo-ilusoes">
+      <div class="wrap sec">
+        <h2 class="disp h2" id="titulo-ilusoes"><span class="forma t" aria-hidden="true"></span>Ilusões</h2>
+        <p class="lead ilusoes-intro">Que princípios e leis da Gestalt podem explicar essas ilusões? Você conhece outros exemplos?</p>
+        <div class="ilus">
+          <a class="vid" href="https://www.youtube.com/watch?v=fRDShmZocds" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: There's a Trippy Wheel of Time Billboard in Piccadilly Circus"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗ · ilusão visual</span><span class="leg">There's a Trippy Wheel of Time Billboard in Piccadilly Circus!</span></a>
+          <a class="vid" href="https://www.youtube.com/watch?v=9ueAP_xfGXg" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: Ilusão sonora incrível, Efeito McGurk"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗ · ilusão sonora</span><span class="leg">Ilusão sonora — Efeito McGurk</span></a>
+        </div>
+        <div class="reflexao ilusoes-reflexao"><svg width="28" height="38" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg><p>Reflexão: Quais leis da Gestalt podem ser encontradas em cada vídeo?</p></div>
+      </div>
+    </section>
+
+    <!-- Textos complementares com marcação de leitura -->
+    <section class="s s-creme" id="leituras" aria-labelledby="titulo-leituras">
+      <div class="wrap sec leituras">
+        <div>
+          <h2 class="disp h2" id="titulo-leituras"><span class="forma c" aria-hidden="true"></span>Leituras</h2>
+          <p class="leituras-intro">Para ter mais insights sobre a Gestalt, faça uma leitura dos seguintes textos:</p>
+          <div class="leituras-lista">
+            <article class="leitura">
+              <span class="num" aria-hidden="true">5</span>
+              <div class="leitura-corpo">
+                <p class="leitura-ref">Texto 5: GOMES FILHO, João. Gestalt do objeto: sistema de leitura visual da forma. São Paulo: Escrituras Editora Ltda, 2004, pp. 19 a 37.</p>
+                <div class="leitura-acoes">
+                  <a class="btn btn-sm btn-t" href="https://drive.google.com/file/d/1jr7FwTf06_TV004NWrj9lhDjb5Q5lxdU/view" target="_blank" rel="noopener">Ler ↗</a>
+                  <button class="lido" type="button" data-lido="t5" aria-pressed="false"><i aria-hidden="true"></i><span class="rot">Marcar como lido</span></button>
+                </div>
+              </div>
+            </article>
+            <article class="leitura">
+              <span class="num" aria-hidden="true">6</span>
+              <div class="leitura-corpo">
+                <p class="leitura-ref">Texto 6: COSTA, C.F. A solução de problemas no âmbito de sua gênesis: da importância da teoria gestalt com ênfase em Wertheimer. Em COSTA, C.F. Por que Resolver Problemas na Educação Matemática? Uma Contribuição da Escola da Gestalt. Tese (Doutorado em Educação) – Pontifícia Universidade Católica do Rio de Janeiro, Rio de Janeiro, 2008. Págs. 45-91.</p>
+                <div class="leitura-acoes">
+                  <a class="btn btn-sm btn-t" href="https://drive.google.com/file/d/14y7pY_f1tJ9f_4hU9VIKx9G8t4t6u2hA/view" target="_blank" rel="noopener">Ler ↗</a>
+                  <button class="lido" type="button" data-lido="t6" aria-pressed="false"><i aria-hidden="true"></i><span class="rot">Marcar como lido</span><span class="sr"> · Texto 6</span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="leituras-resumo" id="leituras-resumo">0 de 2 textos marcados como lidos neste navegador.</p>
+        </div>
+        <figure class="leitura-fig">
+          <p class="balao">Opa! O que será que tem aqui?</p>
+          <img src="../imagensPragnanz/ariel-lupa-a.png" alt="Ariel observa de perto com uma lupa, curioso.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Missão final, resumo das lâmpadas e revelação da palavra secreta -->
+    <section class="s s-roxo forte" id="missao" aria-labelledby="titulo-missao">
+      <div class="wrap sec missao">
+        <div>
+          <p class="fita">Hora de praticar</p>
+          <h2 class="disp h2 missao-titulo" id="titulo-missao">Missão</h2>
+          <p class="lead">Busque exemplos de situações ou mídias diversas (vídeos, músicas, sites, imagens, memes etc.) onde os conceitos da Gestalt possam ser encontrados.</p>
+          <p class="lead">Crie uma postagem explicando as características da Gestalt presentes em cada um dos seus exemplos.</p>
+          <div class="missao-acoes">
+            <a class="btn" href="https://docs.google.com/presentation/d/1rr2j38pH_M1VlJXyWInjwbTeEBQQYu8dhtIpJiv97-g/edit?slide=id.g22a5be2b7f8_2_25#slide=id.g22a5be2b7f8_2_25" target="_blank" rel="noopener">Publicar na Jornada ↗</a>
+            <button class="btn btn-l" type="button" id="ver-lampadas" aria-expanded="false" aria-controls="resumo-lampadas">Ver lâmpadas acesas (<span data-lampadas-total>0</span>/4)</button>
+          </div>
+          <ul class="resumo-lamps" id="resumo-lampadas" hidden></ul>
+          <div class="secreto-missao" id="area-palavra-secreta" hidden>
+            <button class="btn" type="button" id="revelar-palavra-secreta" aria-expanded="false" aria-controls="caixa-palavra-secreta">Revelar palavra secreta</button>
+            <div class="caixa-palavra-secreta" id="caixa-palavra-secreta" hidden>
+              <p class="kicker palavra-secreta-rotulo">Palavra secreta da jornada</p>
+              <p class="texto-palavra-secreta">Entregue esta palavra ao professor:</p>
+              <div class="linha-palavra-secreta">
+                <strong class="codigo-palavra-secreta" id="codigo-palavra-secreta">PRAGNANZ-INSIGHT</strong>
+                <button class="btn btn-sm" type="button" id="copiar-palavra-secreta">Copiar</button>
+              </div>
+              <p class="status-palavra-secreta" id="status-palavra-secreta" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <figure class="missao-fig">
+          <span class="circulo" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="rodape-salas">
+    <div class="foot-in">
+      <img class="foot-logos" src="../imagensPragnanz/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto UFC Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais">
+      <a href="../../mapa/mapa.html">◀ Voltar à Jornada</a>
+      <p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p>
+    </div>
+  </footer>
+
+  <script src="../pragnanz.js"></script>
+  <script src="missao.js"></script>
+</body>
+</html>

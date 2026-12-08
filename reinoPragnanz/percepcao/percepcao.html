@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percepção · Reino de Prägnanz</title>
+  <meta name="description" content="Percepção na Gestalt: fatores internos e externos, vídeos e trilha das 6 leis em quadrinhos.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Jost:wght@500;600&family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="percepcao.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho fixo com mapa das salas e progresso das lâmpadas -->
+  <header class="topo" id="topo">
+    <div class="topo-in">
+      <a class="topo-logo" href="../entrada/entrada.html" aria-label="Reino de Prägnanz, voltar à entrada">
+        <img src="../imagensPragnanz/logo-pragnanz.png" alt="">
+      </a>
+      <nav class="mapa-nav" aria-label="Mapa do reino">
+        <p class="mapa-tit" aria-hidden="true">Mapa<br>do reino</p>
+        <ol class="mapa">
+          <li><a class="sala" href="../entrada/entrada.html" data-sala="entrada"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Entrada</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../percepcao/percepcao.html" data-sala="percepcao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Percepção</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../resolucao_problemas/resolucao_problemas.html" data-sala="resolucao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Resolução de problemas</span><span class="sr"></span></a></li>
+          <li><a class="sala" href="../missao/missao.html" data-sala="missao"><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path class="arq" d="M3 32.5 V13 A10 10 0 0 1 23 13 V32.5 Z"/><circle cx="18" cy="21" r="2"/></svg><span>Exemplos e missão</span><span class="sr"></span></a></li>
+        </ol>
+      </nav>
+      <div class="lampadas" role="status" aria-live="polite">
+        <span class="bulbos" aria-hidden="true">
+          <svg class="bulbo" data-lamp="todo" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="vaso" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="phi" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+          <svg class="bulbo" data-lamp="leis" width="20" height="28" viewBox="0 0 20 28"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+        </span>
+        <span><strong data-lampadas-total>0</strong><span class="txt"> de 4 lâmpadas acesas</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificação flutuante ao acender uma lâmpada de insight -->
+  <div class="aviso-lampada" id="aviso-lampada" role="status" aria-live="polite" hidden>
+    <svg width="44" height="60" viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 2.9 1.5 5.3 3.5 6.9 1 .8 1.6 2 1.6 3.3h6.8c0-1.3.6-2.5 1.6-3.3 2-1.6 3.5-4 3.5-6.9 0-4.7-3.8-8.5-8.5-8.5z" fill="#EFDD2A"/><rect x="6.6" y="21.4" width="6.8" height="4.6" rx="1.4" fill="#FFFFFF"/></svg>
+    <div>
+      <p class="kicker aviso-lampada-rotulo">Lâmpada acesa · Insight!</p>
+      <p id="aviso-lampada-texto" class="aviso-lampada-msg"></p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- Apresentação do conceito de percepção e fatores internos/externos -->
+    <section class="s s-roxo forte heroi" aria-labelledby="titulo-percepcao">
+      <div class="wrap heroi-in">
+        <div>
+          <p class="fita">Percepção</p>
+          <h1 class="disp h1" id="titulo-percepcao">Percepção</h1>
+          <ul class="defs">
+            <li><span class="forma c" aria-hidden="true"></span><p class="kicker">O que é</p><p>Faculdade de apreender por meio dos sentidos ou da mente.</p></li>
+            <li><span class="forma t" aria-hidden="true"></span><p class="kicker">Tipos de percepção</p><p>Visual, auditiva, olfativa, gustativa, tátil, temporal e espacial.</p></li>
+            <li>
+              <span class="forma" aria-hidden="true"></span>
+              <p class="kicker">Influenciada por</p>
+              <div>
+                <p>Fatores Externos e Fatores Internos</p>
+                <div class="fatores">
+                  <div class="chave"><p class="chave-txt"><strong>Fatores Externos:</strong> intensidade, contraste, movimento e incongruência</p></div>
+                  <div class="chave"><p class="chave-txt"><strong>Fatores Internos:</strong> motivação, experiência anterior e fenômeno social</p></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <figure class="ilusao">
+          <span class="circulo" role="img" aria-label="Círculos concêntricos de blocos roxos e dourados com bordas pretas e cinzas, uma ilusão de ótica de movimento."></span>
+          <figcaption>Esta imagem está parada. Se ela parece girar, é a sua percepção trabalhando: contraste e movimento são fatores externos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Galeria de perguntas e vídeos de apoio sobre movimento e pregnância -->
+    <section class="s s-tinta" aria-label="Percepção de imagens em movimento">
+      <div class="wrap sec vids">
+        <figure>
+          <p class="balao">Opa! O que será que tem aqui?</p>
+          <img src="../imagensPragnanz/ariel-opa.png" alt="Ariel olha de perto através de uma lupa, curioso.">
+        </figure>
+        <div class="vids-lista">
+          <div class="qa">
+            <div>
+              <h2 class="h3">Como tudo começou?</h2>
+              <div class="chave"><p>Estudo da percepção de imagens em movimento (movimento phi)</p></div>
+              <p class="vid-nota">Você pode testar o movimento phi no laboratório da <a class="link-destaque" href="../entrada/entrada.html#lab-phi">Entrada</a>.</p>
+            </div>
+            <a class="vid" href="https://www.youtube.com/watch?v=4l4lCgEa69A" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: Zoótropo, Vida que gira"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗</span><span class="leg">Zoótropo: Vida que gira</span></a>
+          </div>
+          <div class="qa">
+            <h2 class="h3">De que forma a Gestalt explica a visão de imagens em movimento?</h2>
+            <a class="vid" href="https://www.youtube.com/watch?v=jnCktDtX7vk" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: Max Wertheimer (1), Fenômeno fi e isomorfismo psiconeural"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗</span><span class="leg">MAX WERTHEIMER (1) - FENÔMENO FI E ISOMORFISMO PSICONEURAL | PSICOLOGIA DA GESTALT</span></a>
+          </div>
+          <div>
+            <h2 class="h3">Mas de que forma nossa percepção funciona?</h2>
+            <div class="qa qa-espacada">
+              <a class="vid" href="https://www.youtube.com/watch?v=vmZzvrswl9M" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: Ilusão de óptica"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗</span><span class="leg">Ilusão de óptica</span></a>
+              <a class="vid" href="https://www.youtube.com/watch?v=rktVKesIHEA" target="_blank" rel="noopener" aria-label="Assistir no YouTube, em nova aba: Max Wertheimer (2), Lei da Pregnância"><span class="tela"><span class="play"><svg width="24" height="26" viewBox="0 0 22 24" aria-hidden="true"><polygon points="3,0 22,12 3,24" fill="currentColor"/></svg></span></span><span class="src">Vídeo · YouTube ↗</span><span class="leg">MAX WERTHEIMER (2) - LEI DA PREGNÂNCIA | PSICOLOGIA DA GESTALT</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trilha interativa das 6 Leis da Gestalt com demonstração e quadrinhos -->
+    <section class="s s-roxo" id="leis" aria-labelledby="titulo-leis">
+      <div class="wrap sec">
+        <p class="fita">Uma história em 6 portas</p>
+        <h2 class="disp h2" id="titulo-leis"><span class="forma c" aria-hidden="true"></span>Leis da Gestalt (Percepção)</h2>
+        <p class="lead leis-intro">Os quadrinhos contam uma aventura da Ariel: cada lei é uma porta do caminho. Siga a trilha em ordem ou abra a porta que quiser.</p>
+        <div class="trilha" role="group" aria-label="Trilha das leis da Gestalt"></div>
+
+        <div class="painel" id="painel-lei" aria-live="polite">
+          <div class="painel-cab">
+            <p class="kicker kicker-sem-margem">Lei <span id="lei-num">1</span> de 6</p>
+            <span id="lei-prog" class="lei-prog"></span>
+          </div>
+          <div class="painel-corpo">
+            <div class="painel-coluna">
+              <h3 class="disp lei-nome" id="lei-nome">Pregnância</h3>
+              <div class="chave"><p class="lei-def" id="lei-def"></p></div>
+              <p class="kicker painel-kicker-demo">Teste seu olhar</p>
+              <div class="demo" role="img" aria-label=""></div>
+              <div><button class="btn btn-sm btn-t" type="button" id="demo-botao" aria-pressed="false"></button></div>
+              <p class="msg" id="demo-msg"></p>
+            </div>
+            <figure id="hq-lei"><figcaption class="sr">Quadrinho de Pamela de Castro Freitas Oliveira</figcaption></figure>
+          </div>
+          <div class="painel-pe">
+            <button class="btn btn-t" type="button" id="lei-ant">◀ Lei anterior</button>
+            <button class="btn" type="button" id="lei-prox">Próxima lei ▶</button>
+          </div>
+        </div>
+
+        <div class="extra">
+          <div>
+            <p class="kicker">Tira extra · Revisão</p>
+            <h3 class="disp extra-titulo">O baú gestáltico</h3>
+            <p>Ariel cai num baú e passa por quadros desenhados com diferentes leis. Em quantas leis você reconhece o desenho?</p>
+            <button class="btn btn-sm" type="button" id="tira1-botao" aria-expanded="false" aria-controls="hq-tira1">Ler a tira extra</button>
+          </div>
+          <figure id="hq-tira1" hidden><figcaption class="sr">Tira de Pamela de Castro Freitas Oliveira</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação para as demais salas do Reino de Prägnanz -->
+    <section class="s s-tinta" aria-labelledby="titulo-portas">
+      <div class="wrap sec">
+        <p class="fita">Para onde agora?</p>
+        <h2 class="disp h2" id="titulo-portas">Que porta você escolhe?</h2>
+        <div class="portas">
+          <a class="porta-card" href="../entrada/entrada.html" data-sala="entrada"><span class="porta" aria-hidden="true"><span class="folha"><b></b></span></span><span class="porta-nome">Entrada</span><span class="porta-desc">O que é Gestalt, teóricos e os laboratórios iniciais.</span><span class="selo">ainda não visitada</span></a>
+          <a class="porta-card" href="../resolucao_problemas/resolucao_problemas.html" data-sala="resolucao"><span class="porta" aria-hidden="true"><span class="folha"><b></b></span></span><span class="porta-nome">Resolução de problemas</span><span class="porta-desc">Insight, os chimpanzés de Köhler e os tipos de pensamento.</span><span class="selo">ainda não visitada</span></a>
+          <a class="porta-card" href="../missao/missao.html" data-sala="missao"><span class="porta" aria-hidden="true"><span class="folha"><b></b></span></span><span class="porta-nome">Exemplos e missão</span><span class="porta-desc">Games, cartazes, ilusões, leituras e a missão final.</span><span class="selo">ainda não visitada</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="rodape-salas">
+    <div class="foot-in">
+      <img class="foot-logos" src="../imagensPragnanz/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto UFC Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais">
+      <a href="../../mapa/mapa.html">◀ Voltar à Jornada</a>
+      <p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p>
+    </div>
+  </footer>
+
+  <script src="../pragnanz.js"></script>
+  <script src="percepcao.js"></script>
+</body>
+</html>

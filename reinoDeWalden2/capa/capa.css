@@ -1,0 +1,251 @@
+/* Reset básico e configuração da caixa de elementos */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000000;
+    background-image: radial-gradient(circle at center, #141109 0%, #000000 82%);
+    color: #EDD38A;
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 400;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-x: hidden;
+}
+
+/* Destaque visível para navegação via teclado */
+:where(a, button):focus-visible {
+    outline: 3px solid #EDD38A;
+    outline-offset: 3px;
+}
+
+/* Navegação superior */
+.nav-topo {
+    width: 100%;
+    padding: 16px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 24px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C8A157;
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 700;
+}
+
+.nav-topo a {
+    color: inherit;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.nav-topo a:hover {
+    color: #EDD38A;
+    text-decoration: underline;
+}
+
+/* Cabeçalho com emblema, título e saudação */
+.cabecalho-container {
+    text-align: center;
+    margin-top: 10px;
+    padding-inline: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icone-topo svg {
+    width: 35px;
+    height: 25px;
+    stroke: #EDD38A;
+    stroke-width: 1.5;
+    fill: none;
+    margin-bottom: 6px;
+}
+
+.moldura-titulo {
+    display: inline-block;
+    border: 1px solid #EDD38A;
+    padding: 20px 56px;
+    position: relative;
+    outline: 1px solid #C8A157;
+    outline-offset: -5px;
+    background-color: #000000;
+}
+
+.moldura-titulo h1 {
+    font-family: 'Poiret One', Georgia, serif;
+    font-size: clamp(30px, 4.8vw, 48px);
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #EDD38A;
+}
+
+.etiqueta-saudacao {
+    display: inline-block;
+    background-color: #000000;
+    border: 1px solid #EDD38A;
+    padding: 8px 22px;
+    margin-top: -12px;
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #EDD38A;
+    position: relative;
+    z-index: 2;
+}
+
+/* Conteúdo principal da capa */
+.corpo-principal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1100px;
+    width: 100%;
+    margin: 24px auto 0;
+    padding: 0 32px;
+    gap: 50px;
+}
+
+.area-personagem {
+    width: min(600px, 50vw);
+    flex-shrink: 0;
+}
+
+.area-personagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.area-conteudo-direita {
+    display: flex;
+    flex-direction: column;
+    width: min(520px, 100%);
+}
+
+/* Balão de fala com a apresentação do reino */
+.balao-fala {
+    border: 1px solid #EDD38A;
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    background-color: #000000;
+    margin-bottom: 24px;
+}
+
+.balao-fala p {
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #EDD38A;
+}
+
+.balao-fala p:last-child {
+    margin-bottom: 0;
+}
+
+/* Botões de ação */
+.grupo-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    flex: 1 1 160px;
+    min-height: 46px;
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border: 1px solid #EDD38A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-ingressar {
+    background-color: #EDD38A;
+    color: #000000;
+}
+
+.btn-ingressar:hover {
+    background-color: #C8A157;
+    border-color: #C8A157;
+}
+
+.btn-voltar {
+    background-color: transparent;
+    color: #EDD38A;
+}
+
+.btn-voltar:hover {
+    background-color: rgba(237, 211, 138, 0.12);
+    border-color: #C8A157;
+    color: #C8A157;
+}
+
+/* Rodapé da capa */
+.rodape-capa {
+    width: 100%;
+    padding: 20px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    font-size: 12px;
+    font-family: 'Enriqueta', Georgia, serif;
+    font-weight: 400;
+    color: #C8A157;
+    border-top: 1px solid #EDD38A;
+}
+
+.rodape-creditos {
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 860px) {
+    .corpo-principal {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 16px;
+    }
+
+    .area-personagem {
+        width: min(320px, 75vw);
+    }
+
+    .moldura-titulo {
+        padding: 16px 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-topo a,
+    .btn {
+        transition: none;
+    }
+}

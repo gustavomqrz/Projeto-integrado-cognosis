@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados básicos e configuração de responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos - Reino de Walden II</title>
+
+    <!-- Importa as fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;700&family=Poiret+One&display=swap" rel="stylesheet">
+
+    <!-- Folha de estilos da seção Fundamentos do Reino de Walden II -->
+    <link rel="stylesheet" href="fundamentos.css">
+</head>
+<body>
+    <!-- Cabeçalho superior com marca, título do reino e retorno à jornada -->
+    <header class="walden-header">
+        <div class="header-logo-site">COGNOSIS</div>
+        <div class="header-titulo-reino">Reino de Walden II</div>
+        <a href="../../mapa/mapa.html" class="header-voltar">← Voltar à jornada</a>
+    </header>
+
+    <!-- Conteúdo principal da seção Fundamentos -->
+    <main class="conteudo-pagina">
+        <!-- Introdução com balão de fala, abas de navegação interna e personagem Ariel -->
+        <section class="intro-section" aria-labelledby="titulo-intro-behaviorismo">
+            <div class="balao-fala-container">
+                <div class="capitulo-tag">Capítulo I · Fundamentos</div>
+                <div class="balao-fala">
+                    <h1 id="titulo-intro-behaviorismo">O que eu preciso saber sobre o Behaviorismo?</h1>
+                </div>
+                <div class="botoes-abas">
+                    <button type="button" class="btn-aba ativo" data-alvo="#definicao-behaviorismo">O que é Behaviorismo?</button>
+                    <button type="button" class="btn-aba" data-alvo="#teoricos">Princípios teóricos · Pioneiros</button>
+                </div>
+            </div>
+            <div class="personagem-ariel">
+                <img src="../imagensWalden2/ariel.png" alt="Personagem Ariel com expressão curiosa fazendo uma pergunta">
+                <div class="ariel-legenda">Ariel Pergunta</div>
+            </div>
+        </section>
+
+        <!-- Definição do Behaviorismo e relação estímulo-resposta -->
+        <section class="definicao-section" id="definicao-behaviorismo" aria-labelledby="titulo-definicao">
+            <div class="caixa-ornamentada">
+                <h2 id="titulo-definicao">O que é Behaviorismo?</h2>
+                <p><strong>Behaviorismo ou Comportamentalismo</strong> é um conjunto de teorias que entendem o estudo da mente humana a partir do comportamento observável e fundamentado na comprovação experimental. Seus estudos buscam relações entre as ações do indivíduo (<strong>respostas</strong>) e o ambiente (<strong>estimulações</strong>).</p>
+                <div class="diagrama-behaviorismo" aria-label="Relação bidirecional entre Ambiente e Indivíduo">
+                    <div class="bloco-diagrama">
+                        <span>Ambiente</span>
+                        <small>estimulações</small>
+                    </div>
+                    <div class="setas-diagrama" aria-hidden="true">⇄</div>
+                    <div class="bloco-diagrama">
+                        <span>Indivíduo</span>
+                        <small>respostas</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="definicao-texto">
+                <h2>Então, o behaviorismo é...</h2>
+                <div class="destaque-amarelo">Ciência natural e experimental:</div>
+                <ul class="lista-artdeco">
+                    <li>Adequação às regras do método científico da época;</li>
+                    <li>Definição clara e precisa de um objeto de estudo e de procedimentos de pesquisa;</li>
+                    <li>Ciência que estuda o comportamento observável, mensurável e possível.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Carrossel dos teóricos pioneiros do Behaviorismo -->
+        <section id="teoricos" class="seccao-teoricos" aria-labelledby="titulo-secao-teoricos">
+            <h2 class="sr-only" id="titulo-secao-teoricos">Pioneiros e abordagens teóricas</h2>
+            <p class="status-teorico" id="status-teorico" aria-live="polite">Pioneiro 1 de 4 · Ivan Pavlov</p>
+
+            <!-- Slide 1: Ivan Pavlov -->
+            <article class="teorico-slide ativo" data-nome="Ivan Pavlov">
+                <div class="teorico-grid">
+                    <div class="teorico-foto-col">
+                        <div class="moldura-foto">
+                            <img src="../imagensWalden2/pavlov-1.jpg" alt="Retrato histórico de Ivan Pavlov">
+                        </div>
+                        <div class="legenda-autor">Pavlov (1849-1936)</div>
+                    </div>
+                    <div class="teorico-info-col">
+                        <div class="teorico-subtitulo">1849 · O Reflexo Condicionado</div>
+                        <h3>Condicionamento Clássico</h3>
+                        <p>O fisiologista russo <strong>Ivan Pavlov</strong> desenvolveu seu conceito de reflexo condicionado por meio de um famoso estudo com cães e ganhou um Prêmio Nobel em 1904.</p>
+                        <div class="destaque-amarelo">
+                            A aprendizagem ocorre através da associação entre estímulos ambientais e reflexos fisiológicos involuntários.
+                        </div>
+                    </div>
+                </div>
+                <div class="multimidia-grid-simples">
+                    <div class="video-box video-box-destaque">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/C40cXKi4c3Y?si=fG3lbBOefPZaBJsf" title="Vídeo O Cão de Pavlov legendado no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>O Cão de Pavlov legendado</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Slide 2: Edward L. Thorndike -->
+            <article class="teorico-slide" data-nome="Edward L. Thorndike">
+                <div class="teorico-grid">
+                    <div class="teorico-foto-col">
+                        <div class="moldura-foto">
+                            <img src="../imagensWalden2/thorndike-1.jpg" alt="Retrato histórico de Edward L. Thorndike">
+                        </div>
+                        <div class="legenda-autor">Thorndike (1874-1949)</div>
+                    </div>
+                    <div class="teorico-info-col">
+                        <div class="teorico-subtitulo">Quais as abordagens teóricas do Behaviorismo?</div>
+                        <h3>Lei do Efeito</h3>
+                        <p><strong>Edward L. Thorndike</strong> formulou a "Lei do Efeito", na qual as respostas dos organismos que são seguidas por satisfação ficarão firmemente conectadas à situação e, portanto, mais propensas a voltar a ocorrer.</p>
+                        <div class="destaque-amarelo">
+                            A ideia básica é que a aprendizagem depende das consequências dos comportamentos.
+                        </div>
+                    </div>
+                </div>
+                <div class="multimidia-grid">
+                    <div class="quadrinhos-box" data-grupo="2">
+                        <div class="quadrinhos-header">
+                            <span>Quadrinho · Lei do Efeito</span>
+                            <span id="contador-quadrinho-2">Quadro 1 de 4</span>
+                        </div>
+                        <div class="quadrinho-viewport">
+                            <img src="../imagensWalden2/hq1.png" alt="Quadro 1 do quadrinho sobre a Lei do Efeito" class="img-quadrinho">
+                            <img src="../imagensWalden2/hq2.png" alt="Quadro 2 do quadrinho sobre a Lei do Efeito" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq3.png" alt="Quadro 3 do quadrinho sobre a Lei do Efeito" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq4.png" alt="Quadro 4 do quadrinho sobre a Lei do Efeito" class="img-quadrinho escondido">
+                        </div>
+                        <div class="quadrinhos-controles">
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="anterior" aria-label="Quadro anterior">◀</button>
+                            <div class="mini-indicadores" aria-label="Selecionar quadro">
+                                <button type="button" class="mini-ponto ativo" data-ir-quadrinho="0" aria-label="Quadro 1" aria-pressed="true"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="1" aria-label="Quadro 2" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="2" aria-label="Quadro 3" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="3" aria-label="Quadro 4" aria-pressed="false"></button>
+                            </div>
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="proximo" aria-label="Próximo quadro">▶</button>
+                        </div>
+                    </div>
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/EP6GsED0Hmk?si=AYpKXSd3hYGFzEWL" title="Vídeo Thorndike Puzzle Box legendado no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Thorndike Puzzle Box (Legendado)</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Slide 3: J. B. Watson -->
+            <article class="teorico-slide" data-nome="J. B. Watson">
+                <div class="teorico-grid">
+                    <div class="teorico-foto-col">
+                        <div class="moldura-foto">
+                            <img src="../imagensWalden2/watson-1.jpg" alt="Retrato histórico de J. B. Watson">
+                        </div>
+                        <div class="legenda-autor">J. B. Watson (1878-1958)</div>
+                    </div>
+                    <div class="teorico-info-col">
+                        <div class="teorico-subtitulo">1878 · Behaviorismo Metodológico</div>
+                        <h3>Quais os pressupostos de Watson?</h3>
+                        <p>Como ele realizou seus experimentos focados no comportamento observável e no controle de estímulos ambientais?</p>
+                    </div>
+                </div>
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/kIZBQgMCEyk?si=8aW31EYO4wW4DucP" title="Vídeo O Pequeno Albert de Watson legendado no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>'O Pequeno Albert' de Watson legendado</span></div>
+                    </div>
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/VVqEwuM4AsA?si=dxTEZRMPmlL8XeLK" title="Vídeo John Watson Condicionamento Clássico no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>JOHN WATSON - CONDICIONAMENTO CLÁSSICO</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Slide 4: B. F. Skinner -->
+            <article class="teorico-slide" data-nome="B. F. Skinner">
+                <div class="teorico-grid">
+                    <div class="teorico-foto-col">
+                        <div class="moldura-foto">
+                            <img src="../imagensWalden2/skinner-1.png" alt="Retrato histórico de B. F. Skinner">
+                        </div>
+                        <div class="legenda-autor">B. F. Skinner (1904-1990)</div>
+                    </div>
+                    <div class="teorico-info-col">
+                        <div class="teorico-subtitulo">1904 · Condicionamento Operante</div>
+                        <h3>Behaviorismo Radical</h3>
+                        <ul class="lista-artdeco">
+                            <li>Teoria do condicionamento operante;</li>
+                            <li>Uma resposta não é causada por um único estímulo;</li>
+                            <li>Os estímulos provocam respostas diferentes em indivíduos diferentes;</li>
+                            <li>Qualquer resposta está relacionada a uma pluralidade de fatores;</li>
+                            <li>Os organismos se ajustam aos seus ambientes pela formação de hábitos (comportamentos);</li>
+                            <li>O comportamento é estudado em função de variáveis do meio;</li>
+                            <li>A aprendizagem ocorre por meio da ação do organismo sobre o meio e o efeito dela resultante.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/cFoDe9KoK74?si=zIYnpJrS_qG8VNRt" title="Vídeo Skinner Modelagem legendado no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner - Modelagem (legendado)</span></div>
+                    </div>
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/R5uHMf1Uw3w?si=vT9dbrNyGRHcSa-n" title="Vídeo Skinner Condicionamento Operante legendado no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner Condicionamento Operante legendado</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Controles de navegação entre os slides de teóricos -->
+            <div class="carrossel-controles">
+                <button type="button" class="btn-controle" id="btn-slide-anterior" aria-label="Teórico anterior">◀</button>
+                <div class="indicadores-slides" aria-label="Selecionar teórico">
+                    <button type="button" class="indicador-ponto ativo" data-ir-slide="0" aria-label="1: Ivan Pavlov" aria-pressed="true"></button>
+                    <button type="button" class="indicador-ponto" data-ir-slide="1" aria-label="2: Edward L. Thorndike" aria-pressed="false"></button>
+                    <button type="button" class="indicador-ponto" data-ir-slide="2" aria-label="3: J. B. Watson" aria-pressed="false"></button>
+                    <button type="button" class="indicador-ponto" data-ir-slide="3" aria-label="4: B. F. Skinner" aria-pressed="false"></button>
+                </div>
+                <button type="button" class="btn-controle" id="btn-slide-proximo" aria-label="Próximo teórico">▶</button>
+            </div>
+        </section>
+
+        <!-- Bloco de transição para o próximo capítulo -->
+        <section class="transicao-proximo" aria-label="Próximo capítulo">
+            <div class="transicao-info">
+                <h4>Próximo · Capítulo II</h4>
+                <h2>Condicionamento operante</h2>
+            </div>
+            <div class="transicao-acoes">
+                <a class="btn-acao-capitulo btn-voltar" href="../capa/capa.html">◀ Voltar</a>
+                <a class="btn-acao-capitulo" href="../condicionamento/condicionamento.html">Continuar ▶</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé institucional e créditos das ilustrações -->
+    <footer class="rodape-final">
+        <div class="rodape-logos"><img class="foot-logos" src="../imagensWalden2/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto UFC Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="250px"></div>
+        <div class="rodape-creditos"><p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p></div>
+    </footer>
+
+    <!-- Script de navegação dos teóricos, abas e carrossel de quadrinhos -->
+    <script src="fundamentos.js"></script>
+</body>
+</html>

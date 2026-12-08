@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados básicos e configuração de responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condicionamento Operante - Reino de Walden II</title>
+
+    <!-- Importa as fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;700&family=Poiret+One&display=swap" rel="stylesheet">
+
+    <!-- Folha de estilos do capítulo Condicionamento Operante -->
+    <link rel="stylesheet" href="condicionamento.css">
+</head>
+<body>
+    <!-- Cabeçalho superior com marca, título do reino e retorno à jornada -->
+    <header class="walden-header">
+        <div class="header-logo-site">COGNOSIS</div>
+        <div class="header-titulo-reino">Reino de Walden II</div>
+        <a href="../../mapa/mapa.html" class="header-voltar">← Voltar à jornada</a>
+    </header>
+
+    <!-- Conteúdo principal do Capítulo II -->
+    <main class="conteudo-pagina">
+        <!-- Comparação entre condicionamento clássico e operante -->
+        <section class="intro-section" aria-labelledby="titulo-condicionamento">
+            <div class="intro-cabecalho">
+                <div class="capitulo-tag">Capítulo II · Condicionamento Operante</div>
+                <h1 id="titulo-condicionamento">O que difere o condicionamento clássico do condicionamento operante?</h1>
+            </div>
+
+            <div class="comparacao-grid">
+                <article class="coluna-comparacao">
+                    <h3>Clássico · Pavlov</h3>
+                    <h4>Comportamento que é involuntário</h4>
+                    <ul class="lista-artdeco">
+                        <li>O que acontece como um reflexo;</li>
+                        <li>Um estímulo anteceder uma resposta.</li>
+                    </ul>
+                    <p class="fluxo-relacao">estímulo ▷ resposta</p>
+                </article>
+
+                <article class="coluna-comparacao">
+                    <h3>Operante · Skinner</h3>
+                    <h4>Comportamento voluntário</h4>
+                    <ul class="lista-artdeco">
+                        <li>O que opera parte de estímulos;</li>
+                        <li>Uma resposta não é causada por um único estímulo.</li>
+                    </ul>
+                    <p class="fluxo-relacao">comportamento ▷ consequência</p>
+                </article>
+            </div>
+
+            <div class="multimidia-grid-simples">
+                <div class="video-box video-box-destaque">
+                    <iframe class="video-frame" src="https://www.youtube.com/embed/-19AF7ocYEE?si=72cn_DkZ1phcqrU0" title="Vídeo Skinner Condicionamento Operante no YouTube" allowfullscreen></iframe>
+                    <div class="video-legenda">Vídeo · YouTube <span>Skinner · Condicionamento Operante | Behaviorismo</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Principais conceitos: punições e reforços com vídeo e quadrinhos -->
+        <section class="seccao-conceitos" aria-labelledby="titulo-conceitos">
+            <div class="conceitos-cabecalho">
+                <h2 id="titulo-conceitos">Quais os principais conceitos do Condicionamento Operante?</h2>
+                <p class="instrucao-conceitos">Selecione um quadrante para abrir a definição, o vídeo e os quadrinhos.</p>
+            </div>
+
+            <div class="tabela-conceitos" role="group" aria-label="Conceitos do Condicionamento Operante">
+                <button type="button" class="cartao-conceito ativo" id="card-punicao-negativa" data-conceito="punicao-negativa" aria-pressed="true">
+                    <span class="conceito-sinal">Negativo · -</span>
+                    <h4>Punição Negativa</h4>
+                    <p>Algo gratificante é retirado</p>
+                </button>
+                <button type="button" class="cartao-conceito" id="card-punicao-positiva" data-conceito="punicao-positiva" aria-pressed="false">
+                    <span class="conceito-sinal">Positivo · +</span>
+                    <h4>Punição Positiva</h4>
+                    <p>Algo aversivo é apresentado</p>
+                </button>
+                <button type="button" class="cartao-conceito" id="card-reforco-positivo" data-conceito="reforco-positivo" aria-pressed="false">
+                    <span class="conceito-sinal">Positivo · +</span>
+                    <h4>Reforço Positivo</h4>
+                    <p>Recompensa adicionada</p>
+                </button>
+                <button type="button" class="cartao-conceito" id="card-reforco-negativo" data-conceito="reforco-negativo" aria-pressed="false">
+                    <span class="conceito-sinal">Negativo · -</span>
+                    <h4>Reforço Negativo</h4>
+                    <p>Algo aversivo é retirado</p>
+                </button>
+            </div>
+
+            <!-- Painel: Punição Negativa -->
+            <div id="painel-punicao-negativa" class="painel-conceito ativo">
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/3FKjukvcY1o" title="Vídeo Punição Negativa no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner · Punição Negativa</span></div>
+                    </div>
+                    <div class="quadrinhos-box" data-grupo="pn">
+                        <div class="quadrinhos-header">
+                            <span>Quadrinho · Punição Negativa</span>
+                            <span class="contador-q">Quadro 1 de 4</span>
+                        </div>
+                        <div class="quadrinho-viewport">
+                            <img src="../imagensWalden2/hq_punicao_negativa1.png" alt="Quadro 1 do quadrinho Punição Negativa" class="img-quadrinho">
+                            <img src="../imagensWalden2/hq_punicao_negativa2.png" alt="Quadro 2 do quadrinho Punição Negativa" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_punicao_negativa3.png" alt="Quadro 3 do quadrinho Punição Negativa" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_punicao_negativa4.png" alt="Quadro 4 do quadrinho Punição Negativa" class="img-quadrinho escondido">
+                        </div>
+                        <div class="quadrinhos-controles">
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="anterior" aria-label="Quadro anterior">◀</button>
+                            <div class="mini-indicadores" aria-label="Selecionar quadro">
+                                <button type="button" class="mini-ponto ativo" data-ir-quadrinho="0" aria-label="Quadro 1" aria-pressed="true"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="1" aria-label="Quadro 2" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="2" aria-label="Quadro 3" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="3" aria-label="Quadro 4" aria-pressed="false"></button>
+                            </div>
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="proximo" aria-label="Próximo quadro">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel: Punição Positiva -->
+            <div id="painel-punicao-positiva" class="painel-conceito">
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/3FKjukvcY1o" title="Vídeo Punição Positiva no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner · Punição Positiva</span></div>
+                    </div>
+                    <div class="quadrinhos-box" data-grupo="pp">
+                        <div class="quadrinhos-header">
+                            <span>Quadrinho · Punição Positiva</span>
+                            <span class="contador-q">Quadro 1 de 4</span>
+                        </div>
+                        <div class="quadrinho-viewport">
+                            <img src="../imagensWalden2/hq_punicao_positiva1.png" alt="Quadro 1 do quadrinho Punição Positiva" class="img-quadrinho">
+                            <img src="../imagensWalden2/hq_punicao_positiva2.png" alt="Quadro 2 do quadrinho Punição Positiva" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_punicao_positiva3.png" alt="Quadro 3 do quadrinho Punição Positiva" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_punicao_positiva4.png" alt="Quadro 4 do quadrinho Punição Positiva" class="img-quadrinho escondido">
+                        </div>
+                        <div class="quadrinhos-controles">
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="anterior" aria-label="Quadro anterior">◀</button>
+                            <div class="mini-indicadores" aria-label="Selecionar quadro">
+                                <button type="button" class="mini-ponto ativo" data-ir-quadrinho="0" aria-label="Quadro 1" aria-pressed="true"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="1" aria-label="Quadro 2" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="2" aria-label="Quadro 3" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="3" aria-label="Quadro 4" aria-pressed="false"></button>
+                            </div>
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="proximo" aria-label="Próximo quadro">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel: Reforço Positivo -->
+            <div id="painel-reforco-positivo" class="painel-conceito">
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/51EuK9kOD_U" title="Vídeo Reforço Positivo no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner · Reforço Positivo</span></div>
+                    </div>
+                    <div class="quadrinhos-box" data-grupo="rp">
+                        <div class="quadrinhos-header">
+                            <span>Quadrinho · Reforço Positivo</span>
+                            <span class="contador-q">Quadro 1 de 4</span>
+                        </div>
+                        <div class="quadrinho-viewport">
+                            <img src="../imagensWalden2/hq_reforco_positivo1.png" alt="Quadro 1 do quadrinho Reforço Positivo" class="img-quadrinho">
+                            <img src="../imagensWalden2/hq_reforco_positivo2.png" alt="Quadro 2 do quadrinho Reforço Positivo" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_reforco_positivo3.png" alt="Quadro 3 do quadrinho Reforço Positivo" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq-reforco-positivo.jpg" alt="Quadro 4 do quadrinho Reforço Positivo" class="img-quadrinho escondido">
+                        </div>
+                        <div class="quadrinhos-controles">
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="anterior" aria-label="Quadro anterior">◀</button>
+                            <div class="mini-indicadores" aria-label="Selecionar quadro">
+                                <button type="button" class="mini-ponto ativo" data-ir-quadrinho="0" aria-label="Quadro 1" aria-pressed="true"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="1" aria-label="Quadro 2" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="2" aria-label="Quadro 3" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="3" aria-label="Quadro 4" aria-pressed="false"></button>
+                            </div>
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="proximo" aria-label="Próximo quadro">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel: Reforço Negativo -->
+            <div id="painel-reforco-negativo" class="painel-conceito">
+                <div class="multimidia-grid">
+                    <div class="video-box">
+                        <iframe class="video-frame" src="https://www.youtube.com/embed/51EuK9kOD_U" title="Vídeo Reforço Negativo no YouTube" allowfullscreen></iframe>
+                        <div class="video-legenda">Vídeo · YouTube <span>Skinner · Reforço Negativo</span></div>
+                    </div>
+                    <div class="quadrinhos-box" data-grupo="rn">
+                        <div class="quadrinhos-header">
+                            <span>Quadrinho · Reforço Negativo</span>
+                            <span class="contador-q">Quadro 1 de 4</span>
+                        </div>
+                        <div class="quadrinho-viewport">
+                            <img src="../imagensWalden2/hq_reforco_negativo1.png" alt="Quadro 1 do quadrinho Reforço Negativo" class="img-quadrinho">
+                            <img src="../imagensWalden2/hq_reforco_negativo2.png" alt="Quadro 2 do quadrinho Reforço Negativo" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_reforco_negativo3.png" alt="Quadro 3 do quadrinho Reforço Negativo" class="img-quadrinho escondido">
+                            <img src="../imagensWalden2/hq_reforco_negativo4.png" alt="Quadro 4 do quadrinho Reforço Negativo" class="img-quadrinho escondido">
+                        </div>
+                        <div class="quadrinhos-controles">
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="anterior" aria-label="Quadro anterior">◀</button>
+                            <div class="mini-indicadores" aria-label="Selecionar quadro">
+                                <button type="button" class="mini-ponto ativo" data-ir-quadrinho="0" aria-label="Quadro 1" aria-pressed="true"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="1" aria-label="Quadro 2" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="2" aria-label="Quadro 3" aria-pressed="false"></button>
+                                <button type="button" class="mini-ponto" data-ir-quadrinho="3" aria-label="Quadro 4" aria-pressed="false"></button>
+                            </div>
+                            <button type="button" class="btn-mini-controle" data-acao-quadrinho="proximo" aria-label="Próximo quadro">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Esquemas de reforçamento contínuo e intermitente -->
+        <section class="seccao-esquemas" aria-labelledby="titulo-esquemas">
+            <div class="esquemas-cabecalho">
+                <h2 id="titulo-esquemas">Esquemas de Reforçamento</h2>
+                <p>
+                    Os comportamentos são mantidos por meio de esquemas de reforçamento. O reforço é a consequência responsável por aumentar a frequência dos comportamentos.
+                </p>
+            </div>
+
+            <div class="comparacao-grid">
+                <article class="coluna-comparacao">
+                    <h3 class="titulo-destaque">Reforço Contínuo</h3>
+                    <p class="texto-esquema">
+                        Ocorre quando a resposta emitida pelo organismo sempre é reforçada. É mais fácil de entrar em extinção.
+                    </p>
+                </article>
+                <article class="coluna-comparacao">
+                    <h3 class="titulo-destaque">Reforço Intermitente</h3>
+                    <p class="texto-esquema">
+                        A resposta é reforçada apenas em parte do tempo. Mais resistente à extinção.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Transição para o Capítulo III -->
+        <section class="transicao-proximo" aria-label="Próximo capítulo">
+            <div class="transicao-info">
+                <h4>Próximo · Capítulo III</h4>
+                <h2>Na prática + Missão</h2>
+            </div>
+            <div class="transicao-acoes">
+                <a class="btn-acao-capitulo btn-voltar" href="../fundamentos/fundamentos.html">◀ Voltar</a>
+                <a class="btn-acao-capitulo" href="../missao/missao.html">Continuar ▶</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé institucional e créditos das ilustrações -->
+    <footer class="rodape-final">
+        <div class="rodape-logos"><img class="foot-logos" src="../imagensWalden2/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto UFC Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="250"></div>
+        <div class="rodape-creditos"><p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p></div>
+    </footer>
+
+    <!-- Script dos conceitos e carrossel de quadrinhos -->
+    <script src="condicionamento.js"></script>
+</body>
+</html>
