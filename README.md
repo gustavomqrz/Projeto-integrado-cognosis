@@ -110,7 +110,6 @@ Para habilitar o registro automático de logins e acessos dos alunos através do
 2. Na planilha, acesse **Extensões > Apps Script**, apague qualquer código padrão e cole o conteúdo do arquivo `login.gs` (localizado dentro da pasta `login/` do projeto).
 3. Clique em **Implantar > Nova implantação**, selecione o tipo **App da Web** e configure **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
 4. Copie a URL gerada pelo Google Apps Script (que termina em `/exec`) e cole-a na constante `URL_SCRIPT_LOGIN`, localizada no topo do arquivo `login/login.js`.
-
 4. Executar a aplicação
 No VS Code, acesse a pasta Projeto-integrado-cognosis-main/login.
 Abra o arquivo login.html.
