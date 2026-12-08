@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos, responsividade e tipografia Libre Baskerville -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reino de Orsha</title>
+  <meta name="description" content="Reino de Orsha, a Teoria Sociocultural de Lev Vygotsky no Livro Cognosis (Cognição e Tecnologias Digitais, SMD, UFC).">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap">
+
+  <!-- Folha de estilos da capa do Reino de Orsha -->
+  <link rel="stylesheet" href="capa.css">
+</head>
+<body>
+  <!-- Biblioteca oculta de ícones SVG reutilizáveis (balão de dica e ornamento) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-balao" viewBox="0 0 32 32"><path d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-orn" viewBox="0 0 34 24"><circle cx="5" cy="14" r="3.4" fill="none" stroke="#FF9E92" stroke-width="2"/><polygon points="17,3 23,14 11,14" fill="#FF9E92"/><polygon points="28,12 32,19 24,19" fill="#FF9E92"/><polygon points="14,17 17,23 11,23" fill="#FF9E92"/></symbol>
+  </svg>
+
+  <div id="conteudo">
+    <!-- Palco principal da capa com tradução russo/português e personagens -->
+    <main class="portal" id="portal">
+      <div class="portal-topo">
+        <a class="pilula" href="../../mapa/mapa.html"><span aria-hidden="true">◀</span> Voltar à Jornada</a>
+        <p class="pilula">Livro Cognosis · Reino de Orsha</p>
+      </div>
+
+      <div class="portal-palco" id="lab-traducao">
+        <h1 class="portal-h1">
+          <span class="logo"><span class="logo-a" lang="ru" data-ru="царство" data-pt="Reino de">царство</span> <span class="logo-b" lang="ru" data-ru="Орша!" data-pt="Orsha">Орша!</span></span>
+        </h1>
+
+        <div class="portal-cena">
+          <div class="fala cena-fala">
+            <p class="saudacao" lang="ru" data-ru="Приветствовать!" data-pt="Boas Vindas">Приветствовать!</p>
+            <blockquote><p lang="ru" data-ru="Это область очень отмечена культурными аспектами и общением между людьми. Мы ценим выражение с помощью новых языков, таких как мемы, смайлы, социальные сети и много диалогов." data-pt="Esse é um reino muito marcado por aspectos culturais e comunicação entre as pessoas. Valorizamos a expressão por meio de novas linguagens como memes, emoticons, redes sociais e muito diálogo.">Это область очень отмечена культурными аспектами и общением entre людьми. Мы ценим выражение с помощью новых языков, таких как мемы, смайлы, социальные сети и много диалогов.</p></blockquote>
+          </div>
+          <div class="cena-janelas">
+            <figure class="janela cena-janela cena-luiza">
+              <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-orn"/></svg></div>
+              <img src="../imagensOrsha/luiza-2.png" alt="Luiza Soma, de óculos e casaco laranja, abre a mão e dá as boas-vindas.">
+            </figure>
+            <figure class="janela cena-janela cena-prot">
+              <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-orn"/></svg></div>
+              <img src="../imagensOrsha/prot-4.png" alt="A Protagonista, de suéter azul, chega acenando.">
+            </figure>
+          </div>
+        </div>
+
+        <div class="portal-txt">
+          <div class="portal-acoes">
+            <a class="btn btn-xl btn-fala" href="../conversas/conversas.html#luiza"><span lang="ru" data-ru="войти в королевство" data-pt="Entrar no reino">войти в королевство</span> <span class="seta" aria-hidden="true">▶</span></a>
+            <button class="btn btn-traduzir" type="button" id="traduzir" aria-pressed="false">Traduzir para o português</button>
+            <p class="dica-traduzir" id="dica-traduzir" aria-live="polite"><svg width="22" height="22" aria-hidden="true"><use href="#i-balao"/></svg>Não entendeu? Experimente traduzir.</p>
+          </div>
+
+          <!-- Primeira lição exibida após tradução -->
+          <section class="janela licao" id="licao" aria-labelledby="t-licao" hidden>
+            <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-orn"/></svg><p class="kicker" id="t-licao">Primeira lição do reino</p></div>
+            <div class="janela-corpo">
+              <p>As palavras em russo só ganharam sentido quando você trocou de língua. Para Vygotsky, a língua é um <strong>sistema simbólico</strong>: o significado não está nas letras, mas na cultura que as compartilha.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé institucional e créditos das ilustrações -->
+    <footer class="rodape">
+      <div class="rodape-in">
+        <img src="../imagensOrsha/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto Universidade Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="1100" height="197">
+        <p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p>
+        <a href="../../mapa/mapa.html">◀ Voltar à Jornada</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts do Reino de Orsha e laboratórios interativos -->
+  <script src="../js/orsha.js"></script>
+  <script src="../js/laboratorios.js"></script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados básicos, responsividade, tipografia e folha de estilos -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversas · Reino de Orsha</title>
+  <meta name="description" content="Conversas e laboratórios interativos sobre a Teoria Sociocultural de Lev Vygotsky no Reino de Orsha.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="conversas.css">
+</head>
+<body>
+  <!-- Biblioteca oculta de ícones SVG reutilizáveis nos laboratórios e janelas -->
+  <svg width="0" height="0" class="svg-biblioteca" aria-hidden="true" focusable="false">
+    <symbol id="i-balao" viewBox="0 0 32 32"><path d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ciclo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26.5 13A11 11 0 0 0 7 8.5"/><path d="M5.5 19A11 11 0 0 0 25 23.5"/><polyline points="6 3 6 9 12 9"/><polyline points="26 29 26 23 20 23"/></g></symbol>
+    <symbol id="i-conversa" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="8" cy="19" r="3.4"/><path d="M2.5 30c0-4 2.6-6.2 5.5-6.2s5.5 2.2 5.5 6.2"/><circle cx="24" cy="19" r="3.4"/><path d="M18.5 30c0-4 2.6-6.2 5.5-6.2s5.5 2.2 5.5 6.2"/><path d="M12 2.5h13a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-6l-3.5 3v-3H12A2.5 2.5 0 0 1 9.5 10V5A2.5 2.5 0 0 1 12 2.5z"/></g></symbol>
+    <symbol id="i-rede" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="3.8" r="2.4"/><circle cx="27" cy="10" r="2.4"/><circle cx="27" cy="22" r="2.4"/><circle cx="16" cy="28.2" r="2.4"/><circle cx="5" cy="22" r="2.4"/><circle cx="5" cy="10" r="2.4"/><path d="M16 6.2V11M24.9 11.2l-4.6 2.5M24.9 20.8l-4.6-2.5M16 25.8V21M7.1 20.8l4.6-2.5M7.1 11.2l4.6 2.5"/></g></symbol>
+    <symbol id="i-cabeca" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 30v-6.5C6.5 21.5 4.5 18 4.5 14 4.5 7.6 9.8 3 16.3 3 22.6 3 27 7.3 27 13l2.3 4.2-2.3 1V22a2.6 2.6 0 0 1-2.6 2.6H21V30"/><circle cx="16" cy="13.5" r="3"/><path d="M16 7.6v2M16 17.4v2M10.1 13.5h2M19.9 13.5h2M11.9 9.4l1.4 1.4M18.7 16.2l1.4 1.4M11.9 17.6l1.4-1.4M18.7 10.8l1.4-1.4"/></g></symbol>
+    <symbol id="i-janela" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M22.5 6.8l3 3M25.5 6.8l-3 3"/></g></symbol>
+    <symbol id="i-orn" viewBox="0 0 34 24"><circle cx="5" cy="14" r="3.4" fill="none" stroke="#FF9E92" stroke-width="2"/><polygon points="17,3 23,14 11,14" fill="#FF9E92"/><polygon points="28,12 32,19 24,19" fill="#FF9E92"/><polygon points="14,17 17,23 11,23" fill="#FF9E92"/></symbol>
+  </svg>
+
+  <!-- Atalho de acessibilidade para saltar direto ao conteúdo principal -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho fixo com logotipo, contexto da conversa e progresso do balão -->
+  <header class="topo">
+    <div class="topo-in">
+      <a class="logo topo-logo" href="../capa/capa_2.html" aria-label="Reino de Orsha: voltar à capa"><span class="logo-a">Reino de</span><span class="logo-b">Orsha</span></a>
+      <p class="topo-onde" aria-live="polite"><span>Conversas do reino</span><strong id="topo-onde"></strong></p>
+      <a class="progresso" href="#missao" id="progresso" aria-label="Seu balão de pensamento: 0 de 5 vozes. Ver a missão.">
+        <span data-nuvem aria-hidden="true"></span>
+        <span><strong data-vozes-total>0</strong> de 5 <span class="txt-longo">vozes no seu balão</span><span class="sr"> vozes</span></span>
+      </a>
+      <a class="topo-link" href="../../mapa/mapa.html">Jornada ◀</a>
+    </div>
+  </header>
+
+  <!-- Notificação temporária exibida ao desbloquear uma nova voz no balão -->
+  <div class="toast janela" id="toast" role="status" aria-live="polite" hidden>
+    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-orn"/></svg><p class="kicker">Nova voz no seu balão</p></div>
+    <div class="janela-corpo"><span data-nuvem aria-hidden="true"></span><p><strong id="toast-nome"></strong><br><span id="toast-texto"></span></p></div>
+  </div>
+
+  <div id="conteudo">
+    <div class="app" id="app" data-p="conversas">
+      <div class="app-in">
+
+        <!-- Menu lateral de conversas e missão do Reino de Orsha -->
+        <nav class="contatos janela" aria-label="Conversas do reino">
+          <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-conversa"/></svg><p class="kicker">Conversas</p></div>
+          <ul>
+            <li><a class="contato" href="#luiza" data-contato="luiza" data-p="luiza"><span class="av" data-av="luiza"></span><span class="ct-txt"><span class="ct-nome">Luiza<span class="ct-sob"> Soma</span></span><span class="ct-tema">Surgimento e teóricos</span><span class="ct-estado"></span></span><span class="ct-sinal" aria-hidden="true"></span></a></li>
+            <li><a class="contato" href="#bruno" data-contato="bruno" data-p="bruno"><span class="av" data-av="bruno"></span><span class="ct-txt"><span class="ct-nome">Bruno<span class="ct-sob"> Marte</span></span><span class="ct-tema">Pressupostos teóricos</span><span class="ct-estado"></span></span><span class="ct-sinal" aria-hidden="true"></span></a></li>
+            <li><a class="contato" href="#sandra" data-contato="sandra" data-p="sandra"><span class="av" data-av="sandra"></span><span class="ct-txt"><span class="ct-nome">Sandra<span class="ct-sob"> Bolacha</span></span><span class="ct-tema">Relações e interações</span><span class="ct-estado"></span></span><span class="ct-sinal" aria-hidden="true"></span></a></li>
+            <li><a class="contato" href="#elis" data-contato="elis" data-p="elis"><span class="av" data-av="elis"></span><span class="ct-txt"><span class="ct-nome">Elis<span class="ct-sob"> Menina</span></span><span class="ct-tema">Sistemas simbólicos e instrumentos</span><span class="ct-estado"></span></span><span class="ct-sinal" aria-hidden="true"></span></a></li>
+            <li><a class="contato" href="#diana" data-contato="diana" data-p="diana"><span class="av" data-av="diana"></span><span class="ct-txt"><span class="ct-nome">Diana<span class="ct-sob"> Liz</span></span><span class="ct-tema">Teoria nas mídias · grupo</span><span class="ct-estado"></span></span><span class="ct-sinal" aria-hidden="true"></span></a></li>
+            <li><a class="contato contato-missao" href="#missao" data-contato="missao"><span class="av av-missao"><span data-nuvem aria-hidden="true"></span></span><span class="ct-txt"><span class="ct-nome">Missão</span><span class="ct-tema">Orientação e Jornada</span><span class="ct-estado"></span></span></a></li>
+          </ul>
+        </nav>
+
+        <div class="painel">
+
+          <!-- Tela inicial das conversas (hub do reino) -->
+          <main class="janela hub" id="conversas" data-tela="conversas" hidden>
+            <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-orn"/></svg><p class="kicker">Reino de Orsha</p></div>
+            <div class="janela-corpo">
+              <div>
+                <h1 class="h1">Conversas</h1>
+                <p>Neste reino, cada pessoa guarda um pedaço da Teoria Sociocultural, e você aprende conversando. A cada conversa concluída, a cor de quem conversou com você entra no seu balão de pensamento.</p>
+                <p>Comece pela Luiza. Depois, converse com o Bruno, a Sandra e a Elis na ordem que quiser, e termine no grupo da Diana.</p>
+                <div class="hub-acoes">
+                  <a class="btn btn-xl btn-fala btn-cor" id="hub-proximo" href="#luiza" data-p="luiza">Conversar com Luiza Soma <span class="seta" aria-hidden="true">▶</span></a>
+                </div>
+              </div>
+              <figure class="hub-cena">
+                <span data-nuvem aria-hidden="true"></span>
+                <img src="../imagensOrsha/prot-1.png" alt="A Protagonista sorri com as mãos juntas no peito; sobre a cabeça dela, o balão de pensamento que vai ganhar as cores das conversas.">
+              </figure>
+            </div>
+          </main>
+
+          <!-- Conversa 1: Luiza Soma (Surgimento, síntese teórica e Vygotsky) -->
+          <main class="janela chat um-a-um" id="luiza" data-tela="luiza" data-p="luiza" hidden>
+            <header class="chat-cab">
+              <span class="av" data-av="luiza"></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Conversa com Luiza Soma</p>
+                <h1 class="h1">Surgimento e teóricos</h1>
+                <p class="nesta">Nesta conversa: 1 vídeo, 1 meme e 1 laboratório</p>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a conversa e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <ol class="mensagens" aria-label="Mensagens da conversa com Luiza Soma">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/prot-5.png" alt="Figurinha: a Protagonista dá de ombros, com as mãos abertas, em dúvida."></figure>
+                  <p class="bal">Você sabe como surgiu a Teoria Sociocultural? O que a diferencia das teorias anteriores (Behaviorismo e Gestalt)?</p></div></li>
+
+                <li class="msg" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <p class="bal">Surgiu na Rússia no início do século XX.</p>
+                  <p class="bal">Buscava uma síntese entre as visões empirista (Behaviorismo) e racionalista (Gestalt) do conhecimento.</p></div></li>
+
+                <li class="msg largo" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <p class="bal">Quer ver essa síntese acontecer?</p>
+                  <section class="janela lab" id="lab-sintese" aria-labelledby="t-sintese">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-ciclo"/></svg><p class="kicker">Laboratório · Síntese</p></div>
+                    <div class="lab-corpo">
+                      <h2 class="lab-tit" id="t-sintese">Três reinos, uma pergunta</h2>
+                      <p class="lab-instr">De onde vem o conhecimento? Ouça a resposta de dois reinos do Livro Cognosis e depois faça a síntese.</p>
+                      <div class="sintese">
+                        <div class="visao">
+                          <p class="kicker">Walden II · Behaviorismo</p>
+                          <p><strong>Visão empirista</strong></p>
+                          <button class="btn btn-sm" type="button" data-visao="behaviorismo" aria-expanded="false">Ouvir o Behaviorismo</button>
+                          <p class="fala-visao" data-fala="behaviorismo" hidden>O conhecimento vem de fora: da experiência com o ambiente, dos estímulos e das consequências.</p>
+                        </div>
+                        <div class="visao">
+                          <p class="kicker">Prägnanz · Gestalt</p>
+                          <p><strong>Visão racionalista</strong></p>
+                          <button class="btn btn-sm" type="button" data-visao="gestalt" aria-expanded="false">Ouvir a Gestalt</button>
+                          <p class="fala-visao" data-fala="gestalt" hidden>O conhecimento vem de dentro: da forma como a mente organiza o que percebe.</p>
+                        </div>
+                        <div class="sintese-setas" aria-hidden="true"><svg viewBox="0 0 420 46" preserveAspectRatio="none"><path d="M60 2 C60 30 180 22 205 44"/><path d="M360 2 C360 30 240 22 215 44"/></svg></div>
+                        <div class="visao visao-orsha">
+                          <p class="kicker">Orsha · Teoria Sociocultural</p>
+                          <button class="btn" type="button" id="fazer-sintese" aria-disabled="true">Fazer a síntese</button>
+                          <p class="fala-visao" data-fala="orsha" hidden>O conhecimento não vem só de fora nem só de dentro. Ele se constrói nas relações entre as pessoas e o mundo, mediadas pela cultura e pela história.</p>
+                        </div>
+                      </div>
+                      <p class="fb" aria-live="polite" data-p="luiza"></p>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/prot-6.png" alt="Figurinha: a Protagonista, pensativa, com a mão no peito e um ponto de interrogação sobre a cabeça."></figure>
+                  <p class="bal">E quem foi seu principal teórico?</p></div></li>
+
+                <li class="msg" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <p class="bal"><strong>O principal teórico foi Lev Vygotsky, que viveu de 1896 a 1934.</strong></p>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/vygotsky.jpg" alt="Retrato antigo, em tons de sépia, de Lev Vygotsky jovem, de terno e gravata." width="257" height="362"><figcaption>Lev Vygotsky (1896-1934)</figcaption></figure>
+                  <p class="bal">Para ele, a cognição se fundamenta nas relações sociais estabelecidas pelo ser humano.</p>
+                  <p class="bal">Ele também afirmava que os processos de desenvolvimento do pensamento e das suas funções cognitivas envolvem elementos instrumentais, culturais e históricos.</p>
+                  <a class="video" href="https://www.youtube.com/watch?v=dcQzl4erx48" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Coleção Grandes Educadores, Lev Vygotsky"><span class="capa"><img src="../imagensOrsha/yt-dcQzl4erx48.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">COLEÇÃO GRANDES EDUCADORES LEV VYGOTSKY</span><span class="src">YouTube: Trecho de “COLEÇÃO GRANDES EDUCADORES LEV VYGOTSKY” · abre em nova aba ↗</span></a>
+                </div></li>
+
+                <li class="msg largo" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <div class="luiza-apoio">
+                    <img src="../imagensOrsha/luiza-apoiada.png" alt="" aria-hidden="true" width="339" height="214">
+                    <section class="janela conceito" aria-labelledby="t-cog-social">
+                      <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-rede"/></svg><p class="kicker">Conceito · Cognição</p></div>
+                      <div class="janela-corpo">
+                        <h2 class="destaque" id="t-cog-social">Ele entendia a cognição como um fenômeno social e cultural</h2>
+                        <img class="meme-semestre" src="../imagensOrsha/meme-semestre.jpg" alt="Meme em duas fotos lado a lado. Em “Início do semestre”, um jovem bruxo de uniforme escolar, arrumado, segura um livro. Em “Final do semestre”, uma figura descabelada, de casaco xadrez e chinelos." width="834" height="664">
+                        <div class="notas">
+                          <p class="nota" data-p="luiza">Ambiente socialmente organizado, onde todos os elementos são carregados de significado</p>
+                          <p class="nota" data-p="luiza">Os significados variam de acordo com a cultura</p>
+                        </div>
+                      </div>
+                    </section>
+                  </div></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Mas, quais os seus principais pressupostos teóricos?</p></div></li>
+
+                <li class="msg" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <p class="bal">Hum, sobre essa sua pergunta, conversa com o Bruno, a Sandra e a Elis, que vão te responder melhor.</p></div></li>
+              </ol>
+
+              <nav class="proximos" aria-labelledby="t-prox-luiza">
+                <h2 id="t-prox-luiza">Continue a conversa</h2>
+                <ul>
+                  <li><a class="prox" href="#bruno" data-contato="bruno" data-p="bruno"><span class="av" data-av="bruno"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Bruno Marte</span></span></a></li>
+                  <li><a class="prox" href="#sandra" data-contato="sandra" data-p="sandra"><span class="av" data-av="sandra"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Sandra Bolacha</span></span></a></li>
+                  <li><a class="prox" href="#elis" data-contato="elis" data-p="elis"><span class="av" data-av="elis"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Elis Menina</span></span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </main>
+
+          <!-- Conversa 2: Bruno Marte (Suporte biológico, funções elementares e superiores e laboratório de andaime) -->
+          <main class="janela chat um-a-um" id="bruno" data-tela="bruno" data-p="bruno" hidden>
+            <header class="chat-cab">
+              <span class="av" data-av="bruno"></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Conversa com Bruno Marte</p>
+                <h1 class="h1">Pressupostos teóricos</h1>
+                <p class="nesta">Nesta conversa: 1 tira, 1 comparação e 1 laboratório</p>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a conversa e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <ol class="mensagens" aria-label="Mensagens da conversa com Bruno Marte">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Oi Bruno! Qual pressuposto da Teoria Sociocultural você conhece?</p></div></li>
+
+                <li class="msg" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <p class="bal">Olá! Um dos pressupostos é que <strong>as funções psicológicas têm um suporte biológico, pois são produtos da atividade cerebral.</strong></p>
+                  <figure class="figurinha"><img src="../imagensOrsha/bruno-2.png" alt="Figurinha: Bruno Marte aponta para a própria cabeça com as duas mãos."></figure>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/foto-cerebro.jpg" alt="Uma mulher observa, ao lado, o desenho de uma cabeça transparente com o cérebro à mostra." width="900" height="450"></figure>
+                  <p class="bal grande">Existem dois tipos de funções psicológicas:</p></div></li>
+
+                <li class="msg largo" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <section class="janela conceito" aria-labelledby="t-funcoes">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-cabeca"/></svg><p class="kicker" id="t-funcoes">Comparação · Funções psicológicas</p></div>
+                    <div class="janela-corpo">
+                      <table class="comparacao">
+                        <caption class="sr">Funções psicológicas elementares e superiores, lado a lado</caption>
+                        <thead><tr><td></td>
+                          <th scope="col"><span class="rot-col">Funções Psicológicas Elementares:</span><p><strong>são puramente biológicas e reguladas pelo meio</strong></p></th>
+                          <th scope="col"><span class="rot-col sup">Funções Psicológicas Superiores:</span><p><strong>são típicas da espécie humana e autorreguladas.</strong></p></th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row">Linguagem</th><td data-rot="Elementar">Linguagem como comunicação primitiva;</td><td data-rot="Superior">Linguagem estruturante do pensamento;</td></tr>
+                          <tr><th scope="row">Percepção</th><td data-rot="Elementar">Percepção puramente fisiológica;</td><td data-rot="Superior">Percepção mediada por conteúdos culturais;</td></tr>
+                          <tr><th scope="row">Atenção</th><td data-rot="Elementar">Atenção involuntária</td><td data-rot="Superior">Atenção voluntária;</td></tr>
+                          <tr><th scope="row">Memória</th><td data-rot="Elementar">Memória não mediada.</td><td data-rot="Superior">Memória mediada por signos.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg largo" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <figure class="hq" data-hq="funcoes"><figcaption>Tira de Pamela de Castro Freitas Oliveira</figcaption></figure></div></li>
+
+                <li class="msg largo" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/bruno-3.png" alt="Figurinha: Bruno Marte faz o sinal de paz e amor com a mão erguida."></figure>
+                  <p class="bal">Agora é com você: eu te ajudo no começo e vou soltando a sua mão.</p>
+                  <section class="janela lab" id="lab-andaime" aria-labelledby="t-andaime" data-p="bruno">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-cabeca"/></svg><p class="kicker">Laboratório · Andaime</p></div>
+                    <div class="lab-corpo">
+                      <h2 class="lab-tit" id="t-andaime">Elementar ou superior?</h2>
+                      <p class="lab-instr">Classifique as oito funções do quadro. No começo, o Bruno dá bastante ajuda; a cada acerto, a ajuda diminui. Se errar, ela volta.</p>
+                      <div class="andaime-topo">
+                        <p class="contagem" id="andaime-cont">Função 1 de 8</p>
+                        <p class="ajuda" id="andaime-ajuda"><span>Ajuda do Bruno</span><i></i><i></i><i></i></p>
+                      </div>
+                      <div class="cartao-funcao">
+                        <p class="item" id="andaime-item"></p>
+                      </div>
+                      <div class="defs-andaime" id="andaime-defs">
+                        <p><strong>Elementares:</strong> são puramente biológicas e reguladas pelo meio</p>
+                        <p><strong>Superiores:</strong> são típicas da espécie humana e autorreguladas.</p>
+                      </div>
+                      <p class="dica-bruno" id="andaime-dica"></p>
+                      <div class="opcoes"><button class="btn" type="button" data-resp="elementar">Elementar</button><button class="btn" type="button" data-resp="superior">Superior</button></div>
+                      <p class="fb" aria-live="polite"></p>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/prot-1.png" alt="Figurinha: a Protagonista sorri de olhos fechados, com as mãos juntas no peito."></figure>
+                  <p class="bal">Nossa, muito obrigada!</p>
+                  <p class="bal">Entendi!</p></div></li>
+
+                <li class="msg" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <p class="bal">Por nada! Espero que essas informações te ajudem no seu trabalho. Você pode falar com a Elis ou a Sandra, elas vão te explicar outros princípios.</p></div></li>
+              </ol>
+
+              <nav class="proximos" aria-labelledby="t-prox-bruno">
+                <h2 id="t-prox-bruno">Continue a conversa</h2>
+                <ul>
+                  <li><a class="prox" href="#luiza" data-contato="luiza" data-p="luiza"><span class="av" data-av="luiza"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Luiza Soma</span></span></a></li>
+                  <li><a class="prox" href="#sandra" data-contato="sandra" data-p="sandra"><span class="av" data-av="sandra"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Sandra Bolacha</span></span></a></li>
+                  <li><a class="prox" href="#elis" data-contato="elis" data-p="elis"><span class="av" data-av="elis"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Elis Menina</span></span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </main>
+
+          <!-- Conversa 3: Sandra Bolacha (Relações, interação direta/indireta e cognição cultural) -->
+          <main class="janela chat um-a-um" id="sandra" data-tela="sandra" data-p="sandra" hidden>
+            <header class="chat-cab">
+              <span class="av" data-av="sandra"></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Conversa com Sandra Bolacha</p>
+                <h1 class="h1">Relações e interações</h1>
+                <p class="nesta">Nesta conversa: 1 tira, 1 meme e 1 laboratório</p>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a conversa e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <ol class="mensagens" aria-label="Mensagens da conversa com Sandra Bolacha">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Oi Sandra! Qual pressuposto da Teoria Sociocultural você conhece?</p></div></li>
+
+                <li class="msg" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/sandra-1.png" alt="Figurinha: Sandra Bolacha acena e sorri."></figure>
+                  <p class="bal">Olá! O que eu sei é que um dos pressupostos afirma que o funcionamento psicológico se fundamenta nas <strong>relações</strong> e nas <strong>interações sociais</strong> entre o indivíduo e o mundo exterior, as quais se desenvolvem em um processo histórico.</p>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/foto-pessoas.jpg" alt="Um grupo de pessoas de várias idades e origens sorri junto, lado a lado." width="620" height="413"></figure></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/prot-6.png" alt="Figurinha: a Protagonista, pensativa, com a mão no peito e um ponto de interrogação sobre a cabeça."></figure>
+                  <p class="bal grande">Mas o que é Interação Social?</p></div></li>
+
+                <li class="msg largo" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <section class="janela conceito" aria-labelledby="t-interacao">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-conversa"/></svg><p class="kicker">Conceito · Interação social</p></div>
+                    <div class="janela-corpo">
+                      <h2 class="destaque" id="t-interacao">É a relação com o outro social, direta ou indireta.</h2>
+                      <p>Possibilita o compartilhamento de sistemas simbólicos e a internalização de tais sistemas.</p>
+                    </div>
+                  </section>
+                  <figure class="hq" data-hq="interacoes"><p class="citacao-tira">“Nós nos tornamos nós mesmos através dos outros” · Lev Vygotsky</p><figcaption>Tira de Pamela de Castro Freitas Oliveira</figcaption></figure></div></li>
+
+                <li class="msg largo" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <section class="janela lab" id="lab-interacao" aria-labelledby="t-lab-interacao" data-p="sandra">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-conversa"/></svg><p class="kicker">Laboratório · Interação social</p></div>
+                    <div class="lab-corpo">
+                      <h2 class="lab-tit" id="t-lab-interacao">Direta ou indireta?</h2>
+                      <p class="lab-instr">A Sandra vai contar quatro situações. Em cada uma, diga se a relação com o outro social é direta ou indireta.</p>
+                      <ol class="mini-chat" id="interacao-chat" aria-live="polite" aria-label="Situações da Sandra e suas respostas"></ol>
+                      <div class="opcoes" id="interacao-opcoes"><button class="btn" type="button" data-resp="direta">Direta</button><button class="btn" type="button" data-resp="indireta">Indireta</button></div>
+                      <div class="opcoes" id="interacao-prox" hidden><button class="btn btn-sm" type="button">Próxima situação <span class="seta" aria-hidden="true">▶</span></button></div>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/prot-5.png" alt="Figurinha: a Protagonista dá de ombros, com as mãos abertas, em dúvida."></figure>
+                  <p class="bal grande">Como a TSC entende a Cognição?</p></div></li>
+
+                <li class="msg" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <p class="bal">Fenômeno que acontece em um ambiente socialmente organizado, no qual todos os elementos são carregados de significado. <strong>Os significados variam de acordo com a cultura.</strong></p>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/ilustra-multidao.jpg" alt="Ilustração de uma multidão colorida, com pessoas de roupas, cabelos e acessórios de várias culturas." width="600" height="599"></figure>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/meme-antissocial.jpg" alt="Meme. Texto: “Os vírus são transmitidos através de interação humana”. Eu, anti-social. Abaixo, um homem de terno fecha os olhos e põe a mão no peito, aliviado." width="480" height="491"></figure></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Nossa, muito obrigada!</p>
+                  <p class="bal">Entendi!</p></div></li>
+
+                <li class="msg" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <p class="bal">Por nada! Espero que essas informações te ajudem no seu trabalho. Você pode falar com a Elis ou com o Bruno, eles vão te explicar outros princípios.</p></div></li>
+              </ol>
+
+              <nav class="proximos" aria-labelledby="t-prox-sandra">
+                <h2 id="t-prox-sandra">Continue a conversa</h2>
+                <ul>
+                  <li><a class="prox" href="#luiza" data-contato="luiza" data-p="luiza"><span class="av" data-av="luiza"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Luiza Soma</span></span></a></li>
+                  <li><a class="prox" href="#bruno" data-contato="bruno" data-p="bruno"><span class="av" data-av="bruno"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Bruno Marte</span></span></a></li>
+                  <li><a class="prox" href="#elis" data-contato="elis" data-p="elis"><span class="av" data-av="elis"></span><span><span class="prox-rot">Conversar com</span><span class="prox-nome">Elis Menina</span></span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </main>
+
+          <!-- Conversa 4: Elis Menina (Sistemas simbólicos, mediação, instrumentos, signos e linguagem) -->
+          <main class="janela chat um-a-um" id="elis" data-tela="elis" data-p="elis" hidden>
+            <header class="chat-cab">
+              <span class="av" data-av="elis"></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Conversa com Elis Menina</p>
+                <h1 class="h1">Sistemas simbólicos e instrumentos</h1>
+                <p class="nesta">Nesta conversa: 3 vídeos, 3 tiras e 1 laboratório</p>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a conversa e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <ol class="mensagens" aria-label="Mensagens da conversa com Elis Menina">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Oi, Elis! Qual pressuposto da Teoria Sociocultural você conhece?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Vamos conversar sobre a relação ser humano/mundo. Para Vygotsky, esta é uma relação mediada <strong>por sistemas simbólicos.</strong></p>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/criancas-idiomas.jpg" alt="Ilustração de crianças de várias etnias lado a lado. Acima delas, balões com cumprimentos em vários idiomas e alfabetos, como Hello, Hola, Ciao, Hallo, Bonjour e 你好." width="700" height="600"></figure></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">O que é Mediação?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Processo de intervenção de um elemento intermediário em uma relação; a relação deixa, então, de ser direta e passa a ser mediada por esse elemento.</p>
+                  <figure class="bal bal-midia"><img src="../imagensOrsha/diagrama-mediacao.png" alt="Diagrama em triângulo: Sujeito embaixo à esquerda, Objeto embaixo à direita e Mediação no topo, com setas entre os três." width="288" height="158"></figure></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">E quais são os elementos mediadores?</p></div></li>
+
+                <li class="msg largo" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">São os instrumentos e os signos.</p>
+                  <section class="janela conceito" aria-labelledby="t-mediadores">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-janela"/></svg><p class="kicker" id="t-mediadores">Comparação · Elementos mediadores</p></div>
+                    <div class="janela-corpo dupla">
+                      <div>
+                        <h3><strong>Instrumentos</strong> Físicos</h3>
+                        <div class="trio">
+                          <img src="../imagensOrsha/ferramentas-1.jpg" alt="Várias ferramentas espalhadas sobre uma mesa de madeira: alicates, chaves, trena e parafusos." loading="lazy">
+                          <img src="../imagensOrsha/ferramentas-2.jpg" alt="Kit de ferramentas amarelas e pretas: martelo, trena, estilete, chave inglesa, chaves de fenda e alicate." loading="lazy">
+                          <img src="../imagensOrsha/ferramentas-3.jpg" alt="Compasso, régua e esquadros sobre a planta de um projeto." loading="lazy">
+                        </div>
+                      </div>
+                      <div>
+                        <h3><strong>Instrumentos</strong> Psicológicos - Signos</h3>
+                        <div class="trio">
+                          <img src="../imagensOrsha/signos-1.jpg" alt="Várias placas de trânsito, como Pare, velocidade máxima de 80 km/h e setas." loading="lazy">
+                          <img src="../imagensOrsha/signos-2.jpg" alt="Hieróglifos egípcios gravados em pedra." loading="lazy">
+                          <img src="../imagensOrsha/signos-3.jpg" alt="Quatro símbolos: um aperto de mãos, um coração, a mão no sinal de paz e um laço verde." loading="lazy">
+                        </div>
+                        <p class="credito">Hieróglifos: foto de Jeremy Bezanger (Unsplash)</p>
+                      </div>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">O que são Instrumentos?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/elis-5.png" alt="Figurinha: Elis Menina ergue o dedo indicador, como quem explica."></figure>
+                  <p class="bal">Os instrumentos físicos são elementos intermediários entre o ser humano e a natureza. Eles apoiam a atividade humana para o alcance de determinados objetivos, ampliam as possibilidades de transformação da natureza, possuem uma orientação externa.</p>
+                  <a class="video" href="https://www.youtube.com/watch?v=VpRW7L-6KVk" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Ferramentas que só os macacos da Serra da Capivara usam"><span class="capa"><img src="../imagensOrsha/yt-VpRW7L-6KVk.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">Ferramentas que só os macacos da Serra da Capivara usam</span><span class="src">YouTube · abre em nova aba ↗</span></a></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">O que diferencia os seres humanos dos outros animais no uso de instrumentos?</p></div></li>
+
+                <li class="msg largo" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal grande">Olha a diferença:</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/elis-2.png" alt="Figurinha: Elis Menina aponta para baixo com as duas mãos, para as tiras."></figure>
+                  <section class="janela lab" id="animais-humanos" aria-labelledby="t-am" data-p="elis">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-janela"/></svg><p class="kicker" id="t-am">Tiras · Animais × Humanos</p></div>
+                    <div class="lab-corpo">
+                      <div class="rotulos-am" aria-hidden="true"><p>Animais</p><p>Humanos</p></div>
+                      <div class="abas" role="tablist" aria-label="Três diferenças no uso de instrumentos">
+                        <button class="aba" type="button" role="tab" id="aba-desenvolvimento" aria-controls="painel-desenvolvimento" aria-selected="true">Desenvolvimento</button>
+                        <button class="aba" type="button" role="tab" id="aba-construcao" aria-controls="painel-construcao" aria-selected="false" tabindex="-1">Construção desses instrumentos</button>
+                        <button class="aba" type="button" role="tab" id="aba-historia" aria-controls="painel-historia" aria-selected="false" tabindex="-1">História</button>
+                      </div>
+                      <div role="tabpanel" id="painel-desenvolvimento" aria-labelledby="aba-desenvolvimento"><figure class="hq" data-hq="desenvolvimento"><figcaption>Tira de Pamela de Castro Freitas Oliveira</figcaption></figure></div>
+                      <div role="tabpanel" id="painel-construcao" aria-labelledby="aba-construcao" hidden><figure class="hq" data-hq="construcao"><figcaption>Tira de Pamela de Castro Freitas Oliveira</figcaption></figure></div>
+                      <div role="tabpanel" id="painel-historia" aria-labelledby="aba-historia" hidden><figure class="hq" data-hq="historia"><figcaption>Tira de Pamela de Castro Freitas Oliveira</figcaption></figure></div>
+                      <p class="fb" aria-live="polite"></p>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">E sobre os signos? O que são?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Os signos podem ser considerados instrumentos psicológicos, pois são orientados para o próprio sujeito. Eles influenciam as atividades mentais, pois dirigem-se ao suporte de ações psicológicas do próprio indivíduo ou de outros indivíduos.</p>
+                  <a class="video" href="https://www.youtube.com/watch?v=ZvY8qbIuLvQ" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Vygotsky (2), Ferramentas psicológicas"><span class="capa"><img src="../imagensOrsha/yt-ZvY8qbIuLvQ.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">VYGOTSKY (2): FERRAMENTAS PSICOLÓGICAS</span><span class="src">YouTube · abre em nova aba ↗</span></a></div></li>
+
+                <li class="msg largo" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Agora que você conhece os instrumentos e os signos, coloque um deles no meio da relação.</p>
+                  <section class="janela lab" id="lab-mediacao" aria-labelledby="t-mediacao" data-p="elis">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-rede"/></svg><p class="kicker">Laboratório · Mediação</p></div>
+                    <div class="lab-corpo">
+                      <h2 class="lab-tit" id="t-mediacao">Direto ou mediado?</h2>
+                      <p class="lab-instr">Escolha um objetivo. Depois decida se a relação com ele vai ser direta ou mediada e diga que tipo de elemento ficou no meio.</p>
+                      <div class="objetivos" role="group" aria-label="Objetivos">
+                        <button class="btn btn-sm" type="button" data-obj="quadro" aria-pressed="true">Pendurar um quadro na parede</button>
+                        <button class="btn btn-sm" type="button" data-obj="feira" aria-pressed="false">Lembrar tudo o que comprar na feira</button>
+                        <button class="btn btn-sm" type="button" data-obj="rua" aria-pressed="false">Atravessar a rua com segurança</button>
+                      </div>
+                      <div class="mediacao-palco">
+                        <svg class="diagrama" id="diagrama" viewBox="0 0 440 280" role="img" aria-labelledby="diagrama-desc">
+                          <desc id="diagrama-desc">Relação direta entre Sujeito e Objeto.</desc>
+                          <defs><marker id="ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#000"/></marker></defs>
+                          <path class="seta-d" d="M112 228 H 322" marker-end="url(#ponta)"/>
+                          <path class="seta-m" d="M92 200 L 192 92" marker-end="url(#ponta)"/>
+                          <path class="seta-m" d="M248 92 L 342 200" marker-end="url(#ponta)"/>
+                          <circle class="no-med" cx="220" cy="62" r="44"/>
+                          <text class="icone-med" id="med-icone" x="220" y="74" text-anchor="middle">?</text>
+                          <text id="med-rotulo" x="220" y="128" text-anchor="middle">Mediador</text>
+                          <rect class="no" x="18" y="200" width="104" height="56" rx="16"/><text x="70" y="233" text-anchor="middle">Sujeito</text>
+                          <rect class="no" x="318" y="200" width="104" height="56" rx="16"/><text x="370" y="233" text-anchor="middle">Objeto</text>
+                          <text id="obj-rotulo" x="370" y="274" text-anchor="middle"></text>
+                        </svg>
+                        <div class="passo" id="mediacao-passo"></div>
+                      </div>
+                      <p class="fb" aria-live="polite"></p>
+                    </div>
+                  </section></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal grande">Será que a nossa linguagem pode ser classificada como um sistema de símbolos?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Sim! É o principal sistema simbólico para os grupos humanos. Além disso, a linguagem tem funções comunicativa e estruturante e é fundamental para o desenvolvimento cognitivo, porque liberta o indivíduo dos vínculos contextuais imediatos.</p>
+                  <a class="video" href="https://www.youtube.com/watch?v=_BZtQf5NcvE" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Lev Vigotski, Desenvolvimento da linguagem"><span class="capa"><img src="../imagensOrsha/yt-_BZtQf5NcvE.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">Lev Vigotski - Desenvolvimento da linguagem</span><span class="src">YouTube: D-04 - Lev Vigotski - Desenvolvimento da linguagem · abre em nova aba ↗</span></a></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Nossa, está bem mais claro agora! Muito obrigada!</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Por nada! Espero que essas informações te ajudem no seu trabalho.</p></div></li>
+
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Você sabe como posso me aprofundar na TSC?</p></div></li>
+
+                <li class="msg" data-p="elis"><span class="av" data-av="elis"></span><div class="bals"><p class="quem">Elis Menina</p>
+                  <p class="bal">Sim! Fala com a Diana. Ela vai te indicar textos muito bons sobre o tema.</p></div></li>
+              </ol>
+
+              <nav class="proximos" aria-labelledby="t-prox-elis">
+                <h2 id="t-prox-elis">Continue a conversa</h2>
+                <ul>
+                  <li><a class="prox" href="#diana" data-contato="diana" data-p="diana" data-rot-novo="Conversar com a"><span class="av" data-av="diana"></span><span><span class="prox-rot">Conversar com a</span><span class="prox-nome">Diana Liz</span></span></a></li>
+                  <li><a class="prox" href="#luiza" data-contato="luiza" data-p="luiza"><span class="av" data-av="luiza"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Luiza Soma</span></span></a></li>
+                  <li><a class="prox" href="#bruno" data-contato="bruno" data-p="bruno"><span class="av" data-av="bruno"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Bruno Marte</span></span></a></li>
+                  <li><a class="prox" href="#sandra" data-contato="sandra" data-p="sandra"><span class="av" data-av="sandra"></span><span><span class="prox-rot">Histórico de Conversa</span><span class="prox-nome">Sandra Bolacha</span></span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </main>
+
+          <!-- Conversa 5: Diana Liz em grupo (Redes sociais, games, música, memes e leituras) -->
+          <main class="janela chat" id="diana" data-tela="diana" data-p="diana" hidden>
+            <header class="chat-cab">
+              <span class="av" data-av="diana"></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Conversa em grupo com Diana Liz</p>
+                <h1 class="h1">Teoria nas mídias</h1>
+                <p class="nesta">Com Luiza, Bruno e Sandra: 4 vídeos e 3 leituras</p>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a conversa e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <ol class="mensagens" aria-label="Mensagens do grupo Teoria nas mídias">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal">Oi Diana! O que você me sugere para amplificar ainda mais meus conhecimentos sobre a Teoria Sociocultural?</p></div></li>
+
+                <li class="msg" data-p="diana"><span class="av" data-av="diana"></span><div class="bals"><p class="quem">Diana Liz</p>
+                  <p class="bal">Olá! Que bom que você se interessa pela TSC! Os conceitos dela podem ser usados em muitas mídias! Vou chamar nossos amigos para que eles te expliquem melhor. Só um instante...</p></div></li>
+
+                <li class="sistema"><span class="membros" aria-hidden="true"><span class="av" data-av="prot"></span><span class="av" data-av="diana"></span><span class="av" data-av="luiza"></span></span>Diana Liz criou o grupo “Teoria nas mídias” e adicionou Luiza Soma</li>
+
+                <li class="msg" data-p="luiza"><span class="av" data-av="luiza"></span><div class="bals"><p class="quem">Luiza Soma</p>
+                  <p class="bal">Olá amigas! <strong>Vou falar sobre como a TSC está presente nas redes sociais.</strong> As redes sociais por definição devem possibilitar a interação social, conceito base da Teoria Sociocultural. Nesse tocante, há muitas possibilidades como o estabelecimento de diálogos e produção de conteúdos interativos, como podemos ver nesse exemplo:</p>
+                  <div class="link-card"><img src="../imagensOrsha/instagram-salas.jpg" alt="Dois celulares mostram uma live do Instagram com quatro pessoas na tela." loading="lazy"><div><p>"Instagram anuncia 'Salas Ao Vivo' com lives de até quatro pessoas"</p><a href="https://www.techtudo.com.br/noticias/2021/03/instagram-anuncia-live-rooms-com-lives-de-ate-quatro-pessoas.ghtml" target="_blank" rel="noopener noreferrer" aria-label="Clique aqui para acessar a notícia no TechTudo (abre em nova aba)">CLIQUE AQUI PARA ACESSAR ↗</a></div></div>
+                  <p class="bal">A teoria sociocultural também ajuda a refletir sobre questões de justiça social como racismo ou sexismo, tais como podemos ver no seguinte exemplo:</p>
+                  <div class="link-card"><img src="../imagensOrsha/racismo-algoritmico.jpg" alt="Página do blog de Tarcízio Silva com o título Linha do Tempo do Racismo Algorítmico." loading="lazy"><div><p>Linha do Tempo do Racismo Algorítmico: casos, dados e reações</p><a href="https://tarciziosilva.com.br/blog/destaques/posts/racismo-algoritmico-linha-do-tempo/" target="_blank" rel="noopener noreferrer" aria-label="Clique aqui para acessar a Linha do Tempo do Racismo Algorítmico, no blog de Tarcízio Silva (abre em nova aba)">CLIQUE AQUI PARA ACESSAR ↗</a></div></div>
+                  <p class="bal">Vou incluir o Bruno aqui no grupo, ele pode falar melhor sobre a TSC e os games. Só um instante!</p></div></li>
+
+                <li class="sistema">Luiza Soma adicionou Bruno Marte</li>
+
+                <li class="msg largo" data-p="bruno"><span class="av" data-av="bruno"></span><div class="bals"><p class="quem">Bruno Marte</p>
+                  <p class="bal">Olá, meninas! <strong>Os conceitos de Mediação, Ferramentas e Signos são encontrados em muitos games.</strong> Há games que privilegiam a imersão do jogador em um ambiente cultural próprio como é o caso do <strong>World of Warcraft</strong> e outros que necessitam de dois ou mais jogadores trabalhando de forma colaborativa para jogar como <strong>Tick Tock: A Tale for Two.</strong></p>
+                  <div class="videos">
+                    <a class="video" href="https://www.youtube.com/watch?v=34SJFGebuS4" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: World of Warcraft Classic"><span class="capa"><img src="../imagensOrsha/yt-34SJFGebuS4.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">World of Warcraft Classic</span><span class="src">YouTube: WoW Classic com os criadores · abre em nova aba ↗</span></a>
+                    <a class="video" href="https://www.youtube.com/watch?v=EOyIaA_Zlvc" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Tick Tock, A Tale for Two"><span class="capa"><img src="../imagensOrsha/yt-EOyIaA_Zlvc.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">Tick Tock: A Tale for Two</span><span class="src">YouTube: Tick Tock: A Tale for Two - Gameplay Trailer · abre em nova aba ↗</span></a>
+                  </div>
+                  <p class="bal">Então? Conseguiram fazer a relação desses games com os conceitos principais da Teoria Sociocultural, incluindo mediação simbólica e interação social?</p>
+                  <p class="bal">Vou chamar a Sandra, sei que ela adora música e vai falar um pouco sobre a relação dela com a TSC.</p></div></li>
+
+                <li class="sistema">Bruno Marte adicionou Sandra Bolacha</li>
+
+                <li class="msg largo" data-p="sandra"><span class="av" data-av="sandra"></span><div class="bals"><p class="quem">Sandra Bolacha</p>
+                  <p class="bal">Oi gente! Amo falar sobre música! A Teoria Sociocultural também ajuda a compreender movimentos musicais como o <strong>Playing for Change ou o RocknMob</strong>. No primeiro caso, temos um projeto de autoria coletiva com um propósito social que visa, segundo a própria organização: Re-Imaginar um mundo conectado pela música. O RocknMob é um movimento que organiza eventos com centenas de músicos em diferentes lugares do mundo para executar juntos músicas famosas. Algumas das apresentações chegaram a ter mais de 250 músicos tocando ao mesmo tempo. Seguem exemplos de músicas dos dois movimentos.</p>
+                  <div class="links-duplos">
+                    <div class="link-card"><img src="../imagensOrsha/playing-for-change.jpg" alt="Página inicial do Playing for Change: um músico toca violão numa praia, com a frase Re-imagine um mundo conectado pela música." loading="lazy"><div><a href="https://www.playingforchange.com/pt" target="_blank" rel="noopener noreferrer">https://playingforchange.com/pt<span class="sr"> (site do Playing for Change, abre em nova aba)</span></a></div></div>
+                    <div class="link-card"><img src="../imagensOrsha/rocknmob.jpg" alt="Página do RocknMob, com a foto de uma multidão de músicos e o cartaz de um evento em Moscou." loading="lazy"><div><a href="https://rocknmob.com/" target="_blank" rel="noopener noreferrer">https://rocknmob.com/<span class="sr"> (site do RocknMob, abre em nova aba)</span></a></div></div>
+                  </div>
+                  <div class="videos">
+                    <a class="video" href="https://www.youtube.com/watch?v=Us-TVg40ExM" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Stand By Me, Playing For Change, Song Around The World"><span class="capa"><img src="../imagensOrsha/yt-Us-TVg40ExM.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">Stand By Me | Playing For Change | Song Around The World</span><span class="src">YouTube · abre em nova aba ↗</span></a>
+                    <a class="video" href="https://www.youtube.com/watch?v=fpFhEp9RUJA" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube, em nova aba: Livin' On A Prayer, Bon Jovi, Rocknmob Moscow #8, 270+ musicians"><span class="capa"><img src="../imagensOrsha/yt-fpFhEp9RUJA.jpg" alt=""><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><polygon points="4,1 21,12 4,23" fill="#000"/></svg></span></span><span class="leg">Livin' On A Prayer - Bon Jovi. Rocknmob Moscow #8, 270+ musicians</span><span class="src">YouTube · abre em nova aba ↗</span></a>
+                  </div>
+                  <figure class="figurinha"><img src="../imagensOrsha/sandra-4.png" alt="Figurinha: Sandra Bolacha ergue o dedo indicador e fala animada."></figure>
+                  <p class="bal">A TSC também nos possibilita compreender novas formas de linguagem que são desenvolvidas pela sociedade e incorporadas em nosso cotidiano como nos dois exemplos:</p>
+                  <div class="links-duplos">
+                    <div class="link-card"><img src="../imagensOrsha/fikdik.jpg" alt="Capa da cartilha #FikDik, em azul, com letras coloridas e uma coroa." loading="lazy"><div><a href="https://internetsegura.br/pdf/encarte_adolescente.pdf" target="_blank" rel="noopener noreferrer">https://internetsegura.br/pdf/encarte_adolescente.pdf<span class="sr"> (cartilha em PDF do Internet Segura, abre em nova aba)</span></a></div></div>
+                    <section class="janela conceito" aria-labelledby="t-memes">
+                      <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-balao"/></svg><p class="kicker" id="t-memes"><strong>Memes e linguagens emergentes</strong></p></div>
+                      <div class="janela-corpo">
+                        <div class="trio">
+                          <img src="../imagensOrsha/meme-midia.jpg" alt="Meme com a foto de uma mulher sorrindo. Em cima: “Foi muito tranquilo fazer a mídia”. Embaixo: “Fizemos tudo na madrugada de sexta pra segunda”." loading="lazy">
+                          <img src="../imagensOrsha/meme-roteiro.jpg" alt="Meme de um diabo vermelho que cochicha para uma menina. Em cima: “Ainda é sábado.” Embaixo: “Deixa pra fazer o roteiro de CTD só amanhã.”" loading="lazy">
+                          <img src="../imagensOrsha/meme-mediador.jpg" alt="Meme com Buzz Lightyear abraçando Woody e apontando o horizonte. Em cima: “Vygotsky:”. Embaixo: “Mediação, em toda parte existe a mediação. Você está vendo, Woody? Eu estou sendo o mediador agora”." loading="lazy">
+                        </div>
+                        <p class="credito">Memes feitos no gerarmemes.com.br</p>
+                      </div>
+                    </section>
+                  </div></div></li>
+
+                <li class="msg largo" data-p="diana"><span class="av" data-av="diana"></span><div class="bals"><p class="quem">Diana Liz</p>
+                  <p class="bal">Muito legal essa nossa conversa sobre o TSC. Vou enviar para vocês algumas dicas de textos. Vocês podem acessar pelo drive ou pelo SIGAA. Vocês também podem pesquisar outros artigos e vídeos para ampliar os seus conhecimentos.</p>
+                  <section class="janela conceito" id="leituras" aria-labelledby="t-leituras" data-p="diana">
+                    <div class="janela-barra"><svg class="lab-icone" aria-hidden="true"><use href="#i-janela"/></svg><p class="kicker" id="t-leituras">Leituras</p></div>
+                    <div class="janela-corpo">
+                      <p class="lidos-cont" aria-live="polite"><span data-lidos-total>0</span> de 3 textos lidos</p>
+                      <ul class="leituras">
+                        <li class="leitura" data-leitura="texto7"><a href="https://drive.google.com/file/d/1MnrJU2lJMVIH8OWHTPUlTDz68tOAl74b/view?usp=sharing" target="_blank" rel="noopener noreferrer">Texto 7: OLIVEIRA, Marta Khol. <span class="ref-tit">A mediação simbólica. In: Oliveira, Marta Khol. Vygotsky - Aprendizado e Desenvolvimento: Um processo sócio-histórico</span>. Editora Scipione, 1998, pp. 25-40.<span class="ext">Abrir no Google Drive ↗<span class="sr"> (abre em nova aba)</span></span></a><button class="btn btn-sm" type="button" aria-pressed="false" aria-label="Marcar o Texto 7 como lido">Marcar como lido</button></li>
+                        <li class="leitura" data-leitura="texto8"><a href="https://drive.google.com/file/d/1jwF9tRZVnshCsLx7ARpwhx5fyS9IBJAl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Texto 8: OLIVEIRA, Marta Khol. <span class="ref-tit">Percepção, atenção e memória. In: Oliveira, Marta Khol. Vygotsky - Aprendizado e Desenvolvimento: Um processo sócio-histórico. </span>Editora Scipione, 1998, pp. 72-79.<span class="ext">Abrir no Google Drive ↗<span class="sr"> (abre em nova aba)</span></span></a><button class="btn btn-sm" type="button" aria-pressed="false" aria-label="Marcar o Texto 8 como lido">Marcar como lido</button></li>
+                        <li class="leitura" data-leitura="texto9"><a href="https://drive.google.com/file/d/1k3hTlz077Ncqkr6fs6gY7vETdZXba53e/view?usp=sharing" target="_blank" rel="noopener noreferrer">Texto 9: FERREIRA, Luciana Gomes. <span class="ref-tit">Jovens, uso das tecnologias da informação e comunicação e desenvolvimento cognitivo na cibercultura</span>. In: Regis, Fátima; Ortiz, Anderson; Affonso, Luiz Carlos e Timponi, Raquel. Tecnologias de Comunicação e Cognição. Porto Alegre: Sulina, 2012, pp.94-116.<span class="ext">Abrir no Google Drive ↗<span class="sr"> (abre em nova aba)</span></span></a><button class="btn btn-sm" type="button" aria-pressed="false" aria-label="Marcar o Texto 9 como lido">Marcar como lido</button></li>
+                      </ul>
+                    </div>
+                  </section>
+                  <p class="bal grande">Clique nos textos para acessar.</p></div></li>
+
+                <li class="msg largo" data-p="diana"><span class="av" data-av="diana"></span><div class="bals"><p class="quem">Diana Liz</p>
+                  <figure class="figurinha"><img src="../imagensOrsha/diana-5.png" alt="Figurinha: Diana Liz ergue o dedo indicador, com uma ideia."></figure>
+                  <p class="bal"><strong>Ei! Que tal criarem seus próprios Memes que se relacionem com Cognição e Tecnologias Digitais? Em seguida, reflitam: qual a relação da criação de um meme com o entendimento dos conceitos da TSC?</strong></p>
+                  <p class="bal"><strong>Vocês podem fazer usando esse site: <a href="https://www.gerarmemes.com.br/" target="_blank" rel="noopener noreferrer">https://www.gerarmemes.com.br/<span class="sr"> (abre em nova aba)</span></a></strong></p>
+                  <a class="btn btn-fala" href="https://docs.google.com/forms/d/e/1FAIpQLSent-A5UCVhmRS2JcqG-2QK_2wdiCFh5TgpX3PUNEJvjvfLYw/viewform" target="_blank" rel="noopener noreferrer">Enviar meme aqui ↗<span class="sr"> (formulário do Google, abre em nova aba)</span></a></div></li>
+              </ol>
+
+              <nav class="proximos" aria-labelledby="t-prox-diana">
+                <h2 id="t-prox-diana">Próximo passo</h2>
+                <ul>
+                  <li><a class="prox" href="#missao" data-p="prot"><span class="av av-missao"><span data-nuvem aria-hidden="true"></span></span><span><span class="prox-rot">Registrar o que aprendeu</span><span class="prox-nome">Ir para a missão</span></span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </main>
+
+          <!-- Tela final de missão com o balão de pensamento e orientação -->
+          <main class="janela chat um-a-um" id="missao" data-tela="missao" data-p="prot" hidden>
+            <div class="faixa-cores" aria-hidden="true"><i class="cor-laranja"></i><i class="cor-rosa"></i><i class="cor-roxo"></i><i class="cor-verde"></i><i class="cor-azul"></i></div>
+            <header class="chat-cab">
+              <span class="av av-missao"><span data-nuvem aria-hidden="true"></span></span>
+              <div class="chat-cab-txt">
+                <p class="kicker">Reino de Orsha</p>
+                <h1 class="h1">Missão</h1>
+              </div>
+              <a class="janela-x" href="#conversas" aria-label="Fechar a missão e voltar à lista de conversas">×</a>
+            </header>
+            <div class="chat-corpo">
+              <section class="missao-cab" aria-labelledby="t-balao">
+                <figure class="missao-cena">
+                  <span data-nuvem aria-hidden="true"></span>
+                  <img src="../imagensOrsha/prot-2.png" alt="A Protagonista comemora com os braços para cima, sob o seu balão de pensamento.">
+                </figure>
+                <div>
+                  <h2 class="h2" id="t-balao">Seu balão de pensamento</h2>
+                  <p class="citacao-vy">“Nós nos tornamos nós mesmos através dos outros”</p>
+                  <p>Lev Vygotsky</p>
+                  <p>Cada cor é uma voz que conversou com você no reino. <span id="resumo-frase"></span></p>
+                  <ul class="vozes" id="resumo-vozes" aria-label="Vozes do reino"></ul>
+                </div>
+              </section>
+
+              <ol class="mensagens" aria-label="Mensagens da missão">
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal"><strong>E agora, como posso registrar o que aprendi no Reino de Orsha?</strong></p></div></li>
+                <li class="msg" data-p="diana"><span class="av" data-av="diana"></span><div class="bals"><p class="quem">Diana Liz</p>
+                  <p class="bal"><strong>Ora, com tudo que você aprendeu no Reino de Orsha, continuem a colaborar com a recriação do livro Cognosis em formato Multimídia. O documento de orientação dará pistas para a produção das postagens com exemplos da Teoria Sociocultural.</strong></p>
+                  <a class="btn btn-xl btn-fala" href="https://docs.google.com/presentation/d/1fCt9ZgWPXg5TvnEJW1emj58njnEYxRDk6PqOoqKtjM0/edit?slide=id.g22a5be2b7f8_2_25#slide=id.g22a5be2b7f8_2_25" target="_blank" rel="noopener noreferrer">Doc de orientação ↗<span class="sr"> (Google Apresentações, abre em nova aba)</span></a></div></li>
+                <li class="msg eu" data-p="prot"><span class="av" data-av="prot"></span><div class="bals"><p class="quem">Você</p>
+                  <p class="bal"><strong>Encontro outros exemplos no perfil <a href="https://www.instagram.com/cognosis_ufc/?hl=pt-br" target="_blank" rel="noopener noreferrer">@cognosis_ufc<span class="sr"> (Instagram, abre em nova aba)</span></a> no Instagram.</strong></p></div></li>
+              </ol>
+
+              <nav class="saidas" aria-label="Para onde ir agora">
+                <a class="saida saida-jornada" href="../../mapa/mapa.html"><img src="../imagensOrsha/ariel-correndo.png" alt=""><strong>Voltar à Jornada</strong><span>Escolha o próximo reino.</span></a>
+                <a class="saida" href="https://www.instagram.com/cognosis_ufc/?hl=pt-br" target="_blank" rel="noopener noreferrer"><strong>@cognosis_ufc</strong><span>Exemplos de postagens no Instagram. Abre em nova aba ↗</span></a>
+              </nav>
+            </div>
+          </main>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé institucional e créditos das ilustrações -->
+    <footer class="rodape">
+      <div class="rodape-in">
+        <img src="../imagensOrsha/logos-rodape.png" alt="Universidade Federal do Ceará, Instituto Universidade Virtual, Sistemas e Mídias Digitais e Cognição e Tecnologias Digitais" width="1100" height="197">
+        <p>Ilustrações e quadrinhos: Pamela de Castro Freitas Oliveira (@pameladecastro.ilustra)</p>
+        <a href="../../mapa/mapa.html">◀ Voltar à Jornada</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts do Reino de Orsha e laboratórios interativos -->
+  <script src="../js/orsha.js"></script>
+  <script src="../js/laboratorios.js"></script>
+</body>
+</html>

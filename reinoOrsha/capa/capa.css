@@ -1,0 +1,598 @@
+/* Variáveis de cores, tipografia e esquema claro da capa de Orsha */
+:root {
+  --rosa: #F93069;
+  --laranja: #FF9650;
+  --azul: #658EE5;
+  --roxo: #821EFF;
+  --verde: #53B042;
+  --bege: #FFDCD6;
+  --salmao: #FFBCB3;
+  --tinta: #000000;
+  --branco: #FFFFFF;
+  --bege-claro: #FFEFEC;
+  --f-serif: Baskerville, "Libre Baskerville", "Baskerville Old Face", Georgia, serif;
+  --f-sans: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Faixa superior segura para telas com recorte/notch */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 41;
+  background: var(--bege);
+}
+
+body {
+  margin: 0;
+  background: var(--rosa);
+  color: var(--tinta);
+  font-family: var(--f-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:where(body) a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+strong {
+  font-weight: 700;
+}
+
+figure {
+  margin: 0;
+}
+
+.svg-oculta {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--branco);
+}
+
+.kicker {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Emblema em formato de balão de fala */
+.logo {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--branco);
+  color: var(--rosa);
+  font-family: var(--f-serif);
+  font-style: italic;
+  line-height: 1;
+  border-radius: .42em;
+  padding: .32em .62em .36em;
+  box-shadow: .16em .16em 0 var(--rosa);
+  text-decoration: none;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  bottom: -.5em;
+  width: .95em;
+  height: .58em;
+  background: var(--branco);
+  clip-path: polygon(0 0, 100% 0, 8% 100%);
+}
+
+.logo-a {
+  font-weight: 400;
+  font-size: .56em;
+  margin-left: .15em;
+}
+
+.logo-b {
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: -.005em;
+}
+
+/* Botões e janelas estilizadas */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 26px;
+  border: 3px solid var(--tinta);
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--tinta);
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--tinta);
+  transition: transform .12s, box-shadow .12s;
+}
+
+a.btn,
+a.btn:visited {
+  color: var(--tinta);
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--tinta);
+}
+
+.btn-xl {
+  min-height: 62px;
+  padding: 12px 32px;
+  font-size: 20px;
+  border-radius: 20px;
+}
+
+.btn-traduzir {
+  min-height: 62px;
+}
+
+.btn-fala::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -14px;
+  width: 18px;
+  height: 12px;
+  background: var(--tinta);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.seta {
+  display: inline-block;
+  font-weight: 700;
+}
+
+.janela {
+  position: relative;
+  background: var(--branco);
+  border: 4px solid var(--bege);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+}
+
+.janela-barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 0 0 16px;
+  background: var(--bege);
+  border-bottom: 3px solid var(--branco);
+  border-radius: 14px 14px 0 0;
+}
+
+.janela-barra .kicker {
+  flex: 1;
+}
+
+.janela-corpo {
+  padding: 18px 22px 20px;
+}
+
+.lab-icone {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+/* Portal de entrada e cena com personagens */
+.portal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--rosa);
+}
+
+.portal::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url(../imagensOrsha/textura-reticula.png) center/cover no-repeat;
+  opacity: .13;
+}
+
+.portal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px max(24px, env(safe-area-inset-left, 0px)) 0 max(24px, env(safe-area-inset-right, 0px));
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--tinta);
+  font-family: var(--f-sans);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 3px solid var(--tinta);
+  margin: 0;
+}
+
+a.pilula,
+a.pilula:visited {
+  color: var(--tinta);
+}
+
+a.pilula:hover {
+  box-shadow: 3px 3px 0 var(--tinta);
+}
+
+.portal-palco {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: "logo cena" "txt cena";
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 40px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px max(24px, env(safe-area-inset-left, 0px)) 56px max(24px, env(safe-area-inset-right, 0px));
+}
+
+.portal-h1 {
+  grid-area: logo;
+  align-self: end;
+  margin: 0 0 34px;
+  font-weight: 400;
+}
+
+.portal-txt {
+  grid-area: txt;
+  align-self: start;
+}
+
+.portal-cena {
+  grid-area: cena;
+  align-self: center;
+  position: relative;
+  min-height: 650px;
+}
+
+.portal-h1 .logo {
+  font-size: clamp(58px, 7.4vw, 104px);
+}
+
+.portal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 22px 18px;
+  margin-top: 8px;
+}
+
+.dica-traduzir {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+  color: var(--tinta);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--branco);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  width: max-content;
+  max-width: 100%;
+}
+
+.licao {
+  margin-top: 28px;
+  max-width: 560px;
+}
+
+.licao p {
+  font-size: 17px;
+}
+
+.cena-janela {
+  position: absolute;
+  overflow: hidden;
+  background: var(--bege-claro);
+}
+
+.cena-janela .janela-barra {
+  min-height: 34px;
+  padding-right: 12px;
+}
+
+.cena-janela .janela-barra::after {
+  content: "";
+  width: 26px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--salmao);
+}
+
+.cena-luiza {
+  right: 0;
+  top: 250px;
+  width: 54%;
+  aspect-ratio: 1 / 1.02;
+}
+
+.cena-prot {
+  left: 2%;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 1 / 1.05;
+  z-index: 2;
+}
+
+.cena-janela img {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: none;
+}
+
+.fala {
+  position: relative;
+  background: var(--branco);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 18px;
+  line-height: 1.45;
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+
+.fala::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 22px;
+  background: var(--branco);
+  border: solid var(--tinta);
+  border-width: 0 0 3px 3px;
+  bottom: -14px;
+  right: 150px;
+  transform: skewX(-35deg) rotate(-8deg);
+}
+
+.cena-fala {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 2%;
+  width: min(520px, 86%);
+}
+
+.cena-fala .saudacao {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--rosa);
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+
+.cena-fala blockquote {
+  margin: 0;
+}
+
+.trocando [data-ru] {
+  animation: trocar .45s ease;
+}
+
+@keyframes trocar {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Rodapé institucional */
+.rodape {
+  background: var(--roxo);
+  color: var(--branco);
+  border-top: 4px solid var(--bege);
+  font-family: var(--f-sans);
+}
+
+.rodape-in {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 26px max(24px, env(safe-area-inset-left, 0px)) 30px max(24px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  font-size: 15px;
+}
+
+.rodape img {
+  height: 46px;
+  width: auto;
+}
+
+.rodape a {
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .portal-palco {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    font-size: 17px;
+  }
+
+  .portal-palco {
+    grid-template-columns: 1fr;
+    grid-template-areas: "logo" "cena" "txt";
+    padding: 20px max(24px, env(safe-area-inset-left, 0px)) 40px max(24px, env(safe-area-inset-right, 0px));
+    row-gap: 22px;
+  }
+
+  .portal-h1 {
+    margin-bottom: 20px;
+  }
+
+  .portal-cena {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cena-fala {
+    position: relative;
+    width: auto;
+    right: auto;
+    top: auto;
+  }
+
+  .cena-fala::after {
+    right: auto;
+    left: 50%;
+  }
+
+  .cena-janelas {
+    position: relative;
+    height: 300px;
+  }
+
+  .cena-luiza {
+    top: 0;
+    width: 62%;
+  }
+
+  .cena-prot {
+    width: 48%;
+  }
+
+  .janela-corpo {
+    padding: 18px 16px;
+  }
+
+  .rodape img {
+    height: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portal-h1 .logo {
+    font-size: 52px;
+  }
+
+  .btn-xl {
+    font-size: 18px;
+    padding: 10px 22px;
+  }
+
+  .cena-janelas {
+    height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
